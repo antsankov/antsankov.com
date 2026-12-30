@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traces — Alexander N. Tsankov</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202126;font:15px Arial,sans-serif;padding:0 4vw;height:100svh;min-height:470px;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav,a,button{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between;padding:22px 0}header{border-bottom:1px solid #d9d8d3}footer{border-top:1px solid #d9d8d3}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:6px 0}a:hover,button:hover,button:focus-visible{color:#2546df}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+header a{font-weight:600;letter-spacing:-.4px;font-size:17px}header a svg{width:32px;height:28px;color:#2546df}
+main{display:grid;grid-template-columns:1fr min(64vw,72svh) 1fr;align-items:center;min-height:0}
+aside{align-self:start;padding-top:7svh}small,output{font:12px monospace;letter-spacing:.06em;color:#555861}
+small{color:#2741c9}h1{font:italic clamp(40px,5vw,86px)/1 Georgia,serif;letter-spacing:-.055em;margin:12px 0}p{line-height:1.5;color:#616167;margin:0}
+canvas{width:100%;height:100%;min-height:0;touch-action:none;cursor:ew-resize;display:block}
+nav{gap:24px}footer button{min-height:40px;justify-content:center}#play{width:42px;height:42px;border-radius:50%;background:#2442ca;color:white}#play:hover{background:#172b8b}#play svg{fill:currentColor;stroke:none}
+input{min-width:0;flex:1;accent-color:#2546df;height:3px;cursor:pointer;margin:0 12px}#speed{min-width:45px;font:14px monospace}
+#bursts{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}#exit{display:none}body.focus #exit{display:flex;position:fixed;right:4vw;top:20px;z-index:3}body.focus header,body.focus footer,body.focus aside{display:none}body.focus{display:block;padding:0}body.focus main{display:block;height:100svh}
+@media(max-width:800px){main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:16px 0 0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 16px}small{grid-column:1/-1}h1{margin:6px 0}header,footer{padding:13px 0}nav{gap:12px}footer{gap:6px}output{display:none}p{font-size:14px}header a{font-size:15px}header button{font-size:13px}}
+</style>
+<canvas id="bursts" aria-hidden="true"></canvas><button id="exit" aria-label="Show controls">↙ Return</button><header><a href="https://antsankov.com/"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 26L12 2H30L19 26Z M7 26L18 2M13 26L24 2"/></svg>Alexander N. Tsankov</a><button id="save"><svg viewBox="0 0 24 24"><path d="M12 2V17M6 11L12 17L18 11M3 17V22H21V17"/></svg>Source code</button></header>
+<main><aside><small>STUDY 01</small><h1>Traces</h1><p>Three rectangles.<br>One moving triangle.</p><p style="margin-top:12px;font-size:13px;color:#2442ca">Tap to unfold. Tap again to switch.</p></aside>
+<canvas aria-label="Blue lines joining three moving points. Drag to scrub, tap to alternate between fans and rosettes."></canvas></main>
+<footer><nav><button id="play" aria-label="Pause"></button><button id="reset" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 1 1 2 7M4 4v7h7"/></svg></button></nav>
+<input id="time" type="range" min="0" max="42" step="0.001" value="1.6" aria-label="Time in seconds"><output>01.6 s</output>
+<button id="speed" aria-label="Change speed">1×</button>
+<button id="expand" aria-label="Hide controls, use Return to exit"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></footer>
+<script>
+// A self-contained Canvas study for static/traces/index.html.
+const source='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s), canvas=$('main canvas'), ctx=canvas.getContext('2d');
+const tracks=[
+ // x, y, width, height, lap seconds, time at upper left
+ [0,0,280,350,8.4,1.53],
+ [116,10,263,103,6,3.8],
+ [362,43,26,320,7,1.94]
+];
+function point([x,y,w,h,period,epoch],t){
+ let d=((t-epoch)/period%1+1)%1*2*(w+h);
+ if(d<w)return [x+d,y];
+ d-=w;if(d<h)return [x+w,y+d];
+ d-=h;if(d<w)return [x+w-d,y+h];
+ return [x,y+h-(d-w)];
+}
+let t=1.6,rate=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scale,ox,oy;
+function resize(){
+ const r=Math.min(devicePixelRatio*1.5,3);
+ canvas.width=canvas.clientWidth*r;canvas.height=canvas.clientHeight*r;
+ scale=Math.min(canvas.width/430,canvas.height/414);
+ ox=(canvas.width-388*scale)/2;oy=(canvas.height-363*scale)/2;
+ draw();
+}
+function draw(){
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.setTransform(scale,0,0,scale,ox,oy);
+ ctx.strokeStyle='#233dda';ctx.lineWidth=.58;ctx.globalAlpha=.54;
+ for(const [x,y,w,h] of tracks)ctx.strokeRect(x,y,w,h);
+ // Sample in simulated seconds so density is independent of screen refresh.
+ ctx.lineWidth=.51;
+ for(let i=76;i>=0;i--){
+  const [a,b,c]=tracks.map(rect=>point(rect,t-i/30));
+  ctx.globalAlpha=.08+.63*(1-i/76);
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.closePath();ctx.stroke();
+ }
+ $('#time').value=t; $('output').textContent=t.toFixed(1).padStart(4,'0')+' s';
+}
+let last=0;
+function frame(now){
+ if(playing){t+=Math.min((now-last)/1000,.08)*rate;t%=42;draw()}
+ last=now;requestAnimationFrame(frame);
+}
+function play(on){
+ playing=on;$('#play').setAttribute('aria-label',on?'Pause':'Play');
+ $('#play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(on?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3L21 12L6 21Z')+'"/></svg>';
+}
+$('#play').onclick=()=>play(!playing);
+$('#reset').onclick=()=>{t=0;taps=0;blooms=[];draw()};
+$('#time').oninput=e=>{play(false);t=+e.target.value;draw()};
+$('#speed').onclick=e=>{rate=rate===2?.25:rate*2;e.currentTarget.textContent=rate+'×'};
+$('#expand').onclick=()=>document.body.classList.add('focus');
+onkeydown=e=>{if(e.key==='Escape')document.body.classList.remove('focus');if(e.code==='Space'&&e.target===document.body){e.preventDefault();play(!playing)}};
+let drag;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,t,playing];play(false)};
+canvas.onpointermove=e=>{if(drag){t=Math.max(0,Math.min(42,drag[1]+42*(e.clientX-drag[0])/canvas.clientWidth));draw()}};
+canvas.onpointerup=e=>{if(!drag)return;play(drag[2]);drag=null};
+canvas.onpointercancel=()=>{down=null;if(drag)play(drag[2]);drag=null};
+$('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+// Alternate between the original fan and rotating polygon rosettes.
+let taps=0;
+function rosette(b,age,span){
+ const n=b.sides;
+ const progress=Math.min(age/1.9,1);
+ const radius=span*187*(1-(1-progress)**3);
+ ink.lineWidth=.64;
+ for(let i=0;i<64;i++){
+  const u=i/63;
+  if(u>age*2)break;
+  const r=radius*(1-.8*u);
+  const twist=b.spin*(.52*age+u*2.2);
+  ink.globalAlpha=(.64-.32*u)*Math.min(1,(3.3-age)/1.35);
+  ink.beginPath();
+  for(let j=0;j<n;j++){
+   const a=twist+j*2*Math.PI*2/n;
+   const x=r*Math.cos(a),y=r*Math.sin(a);
+   if(j===0)ink.moveTo(x,y);else ink.lineTo(x,y);
+  }
+  ink.closePath();ink.stroke();
+ }
+}
+const layer=$('#bursts'), ink=layer.getContext('2d');
+let blooms=[],down;
+function fitLayer(){
+ const ratio=Math.min(devicePixelRatio*1.5,3);
+ layer.width=innerWidth*ratio;layer.height=innerHeight*ratio;
+ ink.setTransform(ratio,0,0,ratio,0,0);
+}
+fitLayer();addEventListener('resize',fitLayer);
+function bloomFrame(now){
+ ink.clearRect(0,0,innerWidth,innerHeight);
+ blooms=blooms.filter(b=>now-b.start<3300);
+ ink.strokeStyle='#213fdb';ink.lineWidth=.72;
+ for(const b of blooms){
+  const age=Math.max(0,(now-b.start)/1000);
+  ink.save();ink.translate(b.x,b.y);ink.rotate(b.angle);
+  const span=Math.min(innerWidth,innerHeight)*.002;
+  if(b.sides){
+   rosette(b,age,span);
+   ink.restore();
+   continue;
+  }
+  for(let i=0;i<=90;i++){
+   const a=age-i/60;if(a<0)break;
+   const r=span*(1-Math.exp(-1.35*a));
+   const theta=b.spin*.86*a;
+   ink.globalAlpha=.76*(1-i/110)*Math.min(1,(3.3-age)/1.55);
+   ink.beginPath();
+   for(const [k,rect] of tracks.entries()){
+    const [x,y]=point(rect,b.phase+a*1.22);
+    const u=x-194,v=y-181;
+    const X=r*(u*Math.cos(theta)-v*Math.sin(theta));
+    const Y=r*(u*Math.sin(theta)+v*Math.cos(theta));
+    if(k===0)ink.moveTo(X,Y);else ink.lineTo(X,Y);
+   }
+   ink.closePath();ink.stroke();
+  }
+  ink.restore();
+ }
+ if(blooms.length)requestAnimationFrame(bloomFrame);
+}
+addEventListener('pointerdown',e=>{
+ if(e.button===0&&!e.target.closest('button,input,a,nav,footer')) down=[e.clientX,e.clientY,e.pointerId];
+});
+addEventListener('pointerup',e=>{
+ if(!down||down[2]!==e.pointerId)return;
+ const [x,y]=down;down=null;
+ if(Math.hypot(e.clientX-x,e.clientY-y)>7)return;
+ if(!blooms.length)requestAnimationFrame(bloomFrame);
+ const index=taps++;
+ const pair=Math.floor(index/2);
+ blooms.push({
+  x,y,start:performance.now(),phase:t,
+  sides:index%2 ? [5,7,9][pair%3] : 0,
+  spin:pair%2 ? -1 : 1,
+  angle:Math.atan2(innerHeight/2-y,innerWidth/2-x)+pair*2.39996
+ });
+ if(blooms.length>8)blooms.shift();
+});
+$('#exit').onclick=()=>document.body.classList.remove('focus');
+play(playing);new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(frame);
+</script></html>
