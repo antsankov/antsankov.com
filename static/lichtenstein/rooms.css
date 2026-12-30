@@ -1,0 +1,69 @@
+:root{--ink:#12100d;--paper:#fff4de;--yellow:#ffce00}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:clamp(16px,1.45vw,25px) Arial,Helvetica,sans-serif;margin:0 auto;width:min(98vw,177vh,1850px);padding:1vw 0}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #1744c6;outline-offset:3px}
+header,nav,footer,.line,.spread,.paging{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 .8vw 1.1vw;border-bottom:2px solid}
+#name,h1{font-size:clamp(32px,min(4.75vw,8.5vh),90px);letter-spacing:-.045em;font-weight:800;line-height:1.04;-webkit-text-stroke:.008em}
+.cities{margin-top:.3em;font-weight:500;letter-spacing:-.035em}
+nav{gap:1.85vw;font-size:.93em;font-weight:600;letter-spacing:-.045em}
+nav a,.cities a,.line strong,.more,.paging a,footer a,footer button{position:relative}
+:is(nav,.cities,footer,.paging) :is(a,button):hover,nav a[aria-current],.cities a[aria-current],.line:hover strong,.line:focus-visible strong,.more:hover{box-shadow:0 .24em var(--yellow)}
+.frieze{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='23'%3E%3Cpath d='M-5 18H14V5H42V18H61' stroke='%2312100d' stroke-width='8' fill='none'/%3E%3C/svg%3E") left center/auto 100% repeat-x;height:clamp(13px,1.55vw,26px);margin:.55vw auto .25vw}
+.viewport{overflow:auto;scrollbar-width:none}
+.scene{position:relative;aspect-ratio:2/1;isolation:isolate}
+.scene img{border:0;min-height:0}.scene img,.picture{width:100%;height:100%;display:block;object-fit:cover}
+.spot{position:absolute;display:grid;place-items:center;cursor:pointer}
+.spot span{visibility:hidden;background:var(--yellow);font:bold clamp(14px,1.3vw,23px) Arial,sans-serif;padding:.4em .6em;border:2px solid;box-shadow:3px 3px #111;white-space:nowrap;pointer-events:none}
+.spot:hover,.spot:focus-visible{z-index:3}
+.spot:hover span,.spot:focus-visible span,.reveal .spot span{visibility:visible}
+.spot:hover span{transform:rotate(-3deg)}
+footer{border-top:2px solid;margin-top:.55vw;padding:.7em .65em;font:clamp(14px,1.2vw,22px) 'Courier New',monospace;gap:1em}
+#caption{flex:1}
+.spread{align-items:stretch;min-height:min(49vw,90vh)}
+.copy{flex-shrink:0;width:41%;padding:3% 2.5% 2% 1%;display:flex;flex-direction:column}
+.spread .picture{min-width:0;width:59%;min-height:100%;height:auto;object-position:center;border-left:2px solid}
+h1{margin:.25em 0 .65em;font-size:clamp(38px,4vw,78px);overflow-wrap:anywhere}
+.line{gap:1em;border-bottom:1px solid;padding:.78em 0;min-height:2.95em;letter-spacing:-.045em;font-size:1.35em}
+.line strong{margin-right:auto;font-weight:600}
+small,.back,.paging{font:clamp(13px,1.05vw,19px) 'Courier New',monospace;letter-spacing:.035em}
+.line i{font:1.05em Arial,sans-serif}
+.essay{display:block}
+.essay strong{font:bold 1.13em Georgia,serif;letter-spacing:-.04em}
+.essay small{display:block;margin:0 0 .65em}
+.essay i{float:right}
+.back{align-self:flex-start;margin-bottom:1.4em}
+.back:hover{text-decoration:underline}
+p{font:clamp(18px,1.55vw,29px)/1.45 Georgia,serif;margin:0 0 1em;max-width:42ch}
+.more{align-self:flex-start;font-weight:bold;margin:.5em 0 1.3em;border-bottom:.16em solid var(--yellow)}
+.paging{margin-top:auto;padding-top:1.2em;border-top:1px solid}
+.detail h1{font-size:clamp(38px,3.5vw,68px);margin-bottom:.45em}
+.detail .picture{object-position:65% center}
+#mobile{display:none}
+@media(max-width:850px){
+ body{width:96vw;padding:3vw 0}
+ header{display:block;padding-bottom:12px}
+ #name{font-size:8.55vw}
+ .cities{font-size:18px}
+ nav{margin-top:1.4em;gap:0;font-size:clamp(12px,3.5vw,21px)}
+ .frieze{margin:7px 0 4px}
+ .spread{flex-direction:column;min-height:0}
+ .copy,.spread .picture{width:100%}
+ .copy{padding:18px 3px}
+ .spread .picture{height:55vw;min-height:0;border:0;border-top:2px solid}
+ .line{font-size:21px}
+ footer{flex-wrap:wrap;gap:13px;padding:12px 2px;font-size:13px}
+ #caption{flex-basis:100%}
+ footer a{margin-left:auto}
+ .scene{width:max(100%,min(110svh,210vw))}
+ .scene.fit{width:100%}
+ .spot span{font-size:12px}
+ .scene.fit .spot span{font-size:9px;padding:2px;box-shadow:none;border-width:1px}
+ #mobile{display:flex;justify-content:space-between;padding:10px 1px;font:13px monospace}
+}
+@media(prefers-reduced-motion:no-preference){
+ .spread,.viewport{animation:print .24s ease-out}
+ @keyframes print{from{opacity:.58}to{opacity:1}}
+}
