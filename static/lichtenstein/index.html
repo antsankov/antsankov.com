@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>The Apartments · Alexander N. Tsankov</title>
-<link rel="stylesheet" href="rooms.css">
-<script defer src="rooms.js"></script>
+<meta name="description" content="Alex Tsankov’s illustrated apartments, professional experience, education, and visualizations.">
+<link rel="canonical" href="https://antsankov.com/">
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown profile">
+<title>Alex Tsankov</title>
+<script src="/lichtenstein/theme.js"></script>
+<link rel="stylesheet" href="/lichtenstein/rooms.css">
+<script defer src="/lichtenstein/rooms.js"></script>
 </head>
 <body>
 <header>
-  <div><a id="name" href="#home">Alexander N. Tsankov</a>
-    <div class="cities"><a href="#ny">New York</a> / <a href="#mi">Milano</a></div>
+  <div><a id="name" href="#ny">Alex Tsankov</a>
+    <div class="cities"><a href="#ny">New York</a> / <a href="#mi">Milano</a> / <a href="#ldn">London</a></div>
   </div>
   <nav aria-label="Sections">
-    <a href="#engineering">Engineering</a><a href="#film">Film &amp; Theatre</a>
-    <a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#resume">Résumé</a><a href="#academia">Academia</a>
+    <a href="#visualizations">Visuals</a>
+    <a href="/blog/">Blog</a><a href="#contact">Contact</a>
   </nav>
 </header>
 <div class="frieze"></div>
@@ -23,8 +27,58 @@
 <footer>
   <span id="caption"></span>
   <button id="hints" aria-pressed="false">Show links +</button>
-  <a id="classic" href="https://antsankov.com/">Classic site ↗</a>
+  <button id="dark-mode" type="button" role="switch" aria-checked="false">Dark mode</button>
+  <a id="classic" href="/classic/">Classic site ↗</a>
 </footer>
-<noscript>Enable JavaScript to explore the apartments or visit the classic site.</noscript>
+<noscript>Enable JavaScript to explore the apartments or visit <a href="/classic/">the classic site</a>.</noscript>
+<template id="resume-content">
+  <h2>Work experience</h2>
+  <ul class="entries">
+    <li><small>2020 – Current</small><a href="https://www.bloomberg.com/professional/solution/bloomberg-terminal/">Bloomberg LP</a><span>Senior Site Reliability Engineer</span></li>
+    <li><small>2019 – 2020</small><a href="https://chainalysis.com">Chainalysis</a><span>Software Engineer</span></li>
+    <li><small>2017 – 2018</small><a href="https://paxos.com">Paxos</a><span>DevOps Engineer</span></li>
+    <li><small>2015 – 2017</small><a href="https://workiva.com">Workiva</a><span>Cloud Infrastructure Engineer, Intern</span></li>
+    <li><small>2015 – 2016</small><a href="https://google.com">Google</a><span>DevOps Intern</span></li>
+    <li><small>2014 – 2016</small><a href="https://eric-keller.github.io/publications.html">Eric Keller’s “Next Generation Networks” Lab</a><span>Student Researcher</span></li>
+  </ul>
+  <details>
+    <summary>Profile and skills</summary>
+    <p>I am a senior site reliability and software engineer specializing in reliable infrastructure for financial, tax, and legal systems. My experience also spans distributed systems, cloud platforms, cybersecurity, and applied AI.</p>
+    <dl class="skills">
+      <dt>Domains</dt><dd>Financial, tax, and legal technology product development.</dd>
+      <dt>Languages</dt><dd>Go, Python, Java, Javascript</dd>
+      <dt>Systems</dt><dd>Linux, AWS, GCP, Jenkins, Ansible, Bash, Kubernetes, Intrusion Detection, Docker, CDN, Load Balancers.</dd>
+      <dt>Web</dt><dd>Github Pages, SSL, Cloudflare, Express.js, Django, MongoDB, PostgreSQL.</dd>
+      <dt>AI</dt><dd>Nvidia CUDA, LLMs (LLaMA, llama.cpp), ETL Pipelines, Jupyter, GPUs (DGX Superpod)</dd>
+    </dl>
+  </details>
+</template>
+<template id="academia-content">
+  <h2>Education</h2>
+  <ul class="entries">
+    <li><small>2021 – 2024</small><strong>Columbia University</strong><span>MPA in Cyber Security, International Affairs, and Finance</span></li>
+    <li><small>2012 – 2016</small><strong>University of Colorado, Boulder</strong><span>Computer Science and Philosophy (Double Major - Dean's List)</span></li>
+  </ul>
+  <h2>Teaching</h2>
+  <p><strong>AI/LLM Workshop for Future Policy Makers</strong><br>Columbia University SIPA (2025)</p>
+  <h2>Research</h2>
+  <p><a href="https://eric-keller.github.io/publications.html">Eric Keller’s “Next Generation Networks” Lab</a><br>Student Researcher (2014 – 2016)</p>
+  <a class="text-link" href="https://orcid.org/0009-0007-4337-1054" rel="me">ORCID 0009-0007-4337-1054</a>
+</template>
+<template id="visualizations-content">
+  <ul class="entries">
+    <li><a href="/traces/">Traces</a><span>Three rectangles. One moving triangle. Drag to scrub through the animation.</span></li>
+  </ul>
+</template>
+<template id="contact-content">
+  <h2>Email</h2>
+  <span class="email">tsankov.jobs ꓮТ gmail DՕТ com</span>
+  <ul class="profiles">
+    <li><a href="https://www.linkedin.com/in/antsankov/" rel="me"><strong>LinkedIn</strong><span>antsankov</span></a></li>
+    <li><a href="https://github.com/antsankov" rel="me"><strong>GitHub</strong><span>antsankov</span></a></li>
+    <li><a href="https://orcid.org/0009-0007-4337-1054" rel="me"><strong>ORCID</strong><span>0009-0007-4337-1054</span></a></li>
+    <li><a href="https://stackexchange.com/users/2132005/alex-tsankov?tab=accounts" rel="me"><strong>Stack Exchange</strong><span>alex-tsankov</span></a></li>
+  </ul>
+</template>
 </body>
 </html>

@@ -8,3 +8,6 @@ _site/
 /assets/jsconfig.json
 hugo_stats.json
 .hugo_build.lock
+
+# Local copies of résumés are kept outside Hugo's published directories.
+/.private/resumes/

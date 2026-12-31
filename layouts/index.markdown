@@ -31,7 +31,7 @@ Alex Tsankov, also known online as **antsankov**, is a senior site reliability a
 
 ## Education and teaching
 
-- Columbia University: part-time MPA studies in cybersecurity, international affairs, and finance
+- Columbia University (2021–2024): MPA in cybersecurity, international affairs, and finance
 - University of Colorado Boulder: Computer Science and Philosophy, double major, Dean's List
 - Taught an AI/LLM workshop for future policymakers at Columbia University SIPA in 2025
 

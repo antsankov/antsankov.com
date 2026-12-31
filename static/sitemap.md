@@ -3,6 +3,7 @@
 ## Professional profile
 
 - [Alex Tsankov — homepage](https://antsankov.com/)
+- [Alex Tsankov — classic site](https://antsankov.com/classic/)
 - [Alex Tsankov — machine-readable profile](https://antsankov.com/index.md)
 
 ## Technical writing
