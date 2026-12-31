@@ -21,7 +21,9 @@ nav{gap:1.85vw;font-size:.93em;font-weight:600;letter-spacing:-.045em}
 nav a,.cities a,footer a,footer button{position:relative}
 :is(nav,.cities,footer) :is(a,button):hover,nav a[aria-current],.cities a[aria-current]{box-shadow:0 .24em var(--yellow)}
 .frieze{background:var(--ink);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='23'%3E%3Cpath d='M-5 18H14V5H42V18H61' stroke='black' stroke-width='8' fill='none'/%3E%3C/svg%3E") left center/auto 100% repeat-x;height:clamp(13px,1.55vw,26px);margin:.55vw 0 .25vw}
+.room-stage{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
 .viewport{flex:1;min-height:0;container-type:size;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
+.city-label{position:absolute;right:12px;bottom:12px;padding:.4em .65em;background:var(--paper);color:var(--ink);border:1px solid;font:clamp(12px,1vw,16px) 'Courier New',monospace;pointer-events:none}
 /* Apartment panoramas are approximately twice as wide as they are tall. */
 .scene{position:relative;flex:none;width:min(100%,199cqh);margin:auto;isolation:isolate}
 .picture{width:100%;display:block;object-fit:cover}

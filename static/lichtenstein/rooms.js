@@ -44,7 +44,8 @@ const sections = {
 const mobileLayout=matchMedia('(max-width:850px)');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const roomStarts={};
-let city='ny', show=false, fit=!mobileLayout.matches;
+const cities=Object.keys(rooms);
+let city=cities[Math.floor(Math.random()*cities.length)], show=false, fit=!mobileLayout.matches;
 let rotating=true, roomVisible=true, rotationTimer, sectionObserver;
 let panFrame, panRoom;
 function stopPan(){
@@ -54,7 +55,6 @@ function scheduleRotation(){
   clearTimeout(rotationTimer);
   if (!rotating || !roomVisible || document.hidden) return;
   rotationTimer=setTimeout(()=>{
-    const cities=Object.keys(rooms);
     const next=cities[(cities.indexOf(city)+1)%cities.length];
     history.replaceState(null,'','#'+next);
     render();
@@ -93,7 +93,7 @@ function apartment(key){
   const spots=room.spots.map(([url,label,x,y,w,h])=>{
     return '<a class="spot" href="'+url+'" aria-label="'+label+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"><span>'+label+'</span></a>';
   }).join('');
-  page.innerHTML='<div class="viewport"><div class="scene">'+picture(key)+spots+'</div></div><div id="mobile"><span></span><button></button></div>';
+  page.innerHTML='<div class="room-stage"><div class="viewport"><div class="scene">'+picture(key)+spots+'</div></div><span class="city-label">'+room.title+'</span></div><div id="mobile"><span></span><button></button></div>';
   const view=$('.viewport');
   // Each return to a room starts at a different point in its panorama.
   const start=roomStarts[key]=((roomStarts[key] ?? Math.random())+.382)%1;
@@ -174,4 +174,6 @@ function render() {
 }
 addEventListener('hashchange', render);
 addEventListener('keydown', e => { if (e.key === 'Escape') location.hash = city; });
+// Reloads choose a fresh room even after rotation has updated the city hash.
+if (Object.hasOwn(rooms,location.hash.slice(1))) history.replaceState(null,'','#'+city);
 render();
