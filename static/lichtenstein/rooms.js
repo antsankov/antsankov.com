@@ -5,6 +5,7 @@ const art = {
   mi: ['milano', 'A film camera and a blue sofa overlooking a Milan tram'],
   ldn: ['london', 'A green Chesterfield sofa, a piano and a tea service overlooking St Paul’s Cathedral in London'],
   boulder: ['boulder', 'A yellow lounge chair, a red bicycle and a map on a coffee table overlooking Boulder’s Flatirons'],
+  sd: ['san-diego', 'A surfboard, binoculars and a bird sketchbook in a coastal room overlooking San Diego’s ocean cliffs and sea lions'],
   study: ['study', 'A drafting table by a New York loft window'],
   visuals: ['visuals', 'An artist’s loft with blue geometric line art on an easel overlooking the Empire State Building'],
   library: ['library', 'A red typewriter in a Milan reading room']
@@ -33,6 +34,12 @@ const rooms = {
     ['#ldn','Visit London',75,10,24,32], ['#resume','Résumé',34,83,30,17],
     ['#academia','Academia',85,43,7,12], ['#visualizations','Visuals',63,87,6,10],
     ['/blog/','Blog',73,47,11,7], ['#contact','Contact',25,84,9,14]
+  ]},
+  sd: {title:'San Diego',figure:'05',spots:[
+    ['#ny','Visit New York',35,20,19,40], ['#boulder','Visit Boulder',65,1,30,32],
+    ['#resume','Résumé',1,4,8,51], ['#academia','Academia',51,82,20,16],
+    ['#visualizations','Visuals',35,82,15,15], ['/blog/','Blog',8,36,9,17],
+    ['#contact','Contact',72,82,8,12]
   ]}
 };
 const sections = {
