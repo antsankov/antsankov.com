@@ -1,0 +1,18 @@
+.trace-print {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url('/assets/trace-print.svg') right -12vw top -8vh / min(66vw, 950px) auto no-repeat,
+              url('/assets/trace-print.svg') left -24vw bottom -28vh / 54vw auto no-repeat;
+  opacity: .42;
+  mask-image: linear-gradient(90deg, #000, #0003 28%, #0003 65%, #000);
+}
+body.light .trace-print { opacity: .32; }
+@media (max-width: 767px) {
+  /* Bottom-left print uses a copy whose lines continue past the original
+     edge and fade out (same scale and placement as the original). */
+  .trace-print {
+    background: url('/assets/trace-print.svg') right -48vw top -4vh / 95vw auto no-repeat,
+                url('/assets/trace-print-reach.svg') left -68vw bottom -10vh / 242vw auto no-repeat;
+  }
+}

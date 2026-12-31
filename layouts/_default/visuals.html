@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visuals — Alex Tsankov</title>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/skeleton.css">
+<link rel="stylesheet" href="/assets/dark.css">
+<link rel="stylesheet" href="/assets/trace-profile.css">
+<style>
+ul { list-style: none; margin: 0; padding: 1.5rem 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)) }
+li a { display: block; font: 1.6rem/1.25 Georgia, "Times New Roman", serif }
+img { display: block; width: 100%; aspect-ratio: 2/1; object-fit: cover; margin-bottom: .65rem }
+.trace { background: #faf9f5; object-fit: contain }
+</style>
+</head>
+<body class="dark">
+<div class="trace-print" aria-hidden="true"></div>
+<div class="container">
+{{ partial "profile-masthead.html" . }}
+<main class="sixteen columns">
+<h2>Visuals</h2>
+<ul>
+<li><a href="/traces/"><img class="trace" src="/assets/trace-print.svg" alt="">Traces</a></li>
+<li><a href="/lichtenstein/"><img src="/lichtenstein/new-york.webp" alt="">Lichtenstein mode</a></li>
+</ul>
+</main>
+</div>
+</body></html>

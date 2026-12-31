@@ -1,10 +1,10 @@
 # Alex Tsankov
 
-> Professional profile and technical writing by Alex Tsankov (also known as antsankov), a senior site reliability and software engineer specializing in financial, tax, and legal infrastructure.
+> Professional profile and technical writing by Alex Tsankov (also known as antsankov), a senior site reliability and software engineer specializing in infrastructure and platforms for scientific, financial, and legal systems.
 
 ## Professional profile
 
-- [Alex Tsankov — professional profile](https://antsankov.com/index.md): Specialization in financial, tax, and legal infrastructure; career history, technical skills, education, selected work, identity links, and contact guidance.
+- [Alex Tsankov — professional profile](https://antsankov.com/index.md): Specialization in infrastructure and platforms for scientific, financial, and legal systems; career history, technical skills, education, selected work, identity links, and contact guidance.
 
 ## Writing
 

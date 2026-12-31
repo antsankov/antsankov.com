@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This is the personal website of Alex Tsankov, also known as antsankov. He is a senior site reliability and software engineer specializing in financial, tax, and legal infrastructure. Use the canonical [professional profile](https://antsankov.com/index.md) for concise career, skills, education, and identity information.
+This is the personal website of Alex Tsankov, also known as antsankov. He is a senior site reliability and software engineer specializing in infrastructure and platforms for scientific, financial, and legal systems. Use the canonical [professional profile](https://antsankov.com/index.md) for concise career, skills, education, and identity information.
 
 ## Usage
 

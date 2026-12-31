@@ -1,13 +1,13 @@
 ---
 title: "Alex Tsankov — Finance, Tax & Legal Infrastructure Engineer"
-description: "Alex Tsankov is a senior engineer specializing in reliable financial, tax, and legal infrastructure."
+description: "Alex Tsankov is a senior engineer specializing in reliable infrastructure and platforms for scientific, financial, and legal systems."
 canonical_url: https://antsankov.com/
 last_updated: "2026-06-28"
 ---
 
 # Alex Tsankov
 
-Alex Tsankov, also known online as **antsankov**, is a senior site reliability and software engineer specializing in reliable infrastructure for financial, tax, and legal systems. His work also spans production infrastructure, distributed systems, cloud platforms, cybersecurity, and applied artificial intelligence.
+Alex Tsankov, also known online as **antsankov**, is a senior site reliability and software engineer specializing in reliable infrastructure and platforms for scientific, financial, and legal systems. His work also spans production infrastructure, distributed systems, cloud platforms, cybersecurity, and applied artificial intelligence.
 
 ## Professional focus
 
@@ -29,15 +29,18 @@ Alex Tsankov, also known online as **antsankov**, is a senior site reliability a
 - **Google (2015–2016):** DevOps intern
 - **Next Generation Networks Lab (2014–2016):** Student researcher
 
-## Education and teaching
+## Lecturing
 
-- Columbia University (2021–2024): Focus: Macroeconomics and Industrial Policy
-- University of Colorado Boulder: Computer Science and Philosophy, double major, Dean's List
 - Taught an AI/LLM workshop for future policymakers at Columbia University SIPA in 2025
+
+## Education
+
+- Columbia University (2021–2024): Master of Public Administration (MPA). Focus: Macroeconomics and Industrial Policy
+- University of Colorado Boulder: Bachelor of Arts (BA) in Computer Science and Philosophy, double major, Dean's List
 
 ## Selected work
 
-- [go-live](https://github.com/antsankov/go-live): an ultra-lightweight Go server for serving a file directory or website over HTTP
+- [go-live](https://github.com/antsankov/go-live): an ultra-lightweight Go server for serving a file directory or website over HTTP, benchmarked faster than the Rust-based miniserve
 - [CUFCQ](https://github.com/cufcq/cufcq): a project that summarized and visualized University of Colorado Boulder professor evaluation statistics
 - [Blog](https://antsankov.com/blog/)
 

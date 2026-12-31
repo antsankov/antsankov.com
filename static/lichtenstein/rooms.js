@@ -100,7 +100,8 @@ function apartment(key){
   const spots=room.spots.map(([url,label,x,y,w,h])=>{
     return '<a class="spot" href="'+url+'" aria-label="'+label+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"><span>'+label+'</span></a>';
   }).join('');
-  page.innerHTML='<div class="room-stage"><div class="viewport"><div class="scene">'+picture(key)+spots+'</div></div><span class="city-label">'+room.title+'</span></div><div id="mobile"><span></span><button></button></div>';
+  const index=cities.map(k=>'<li><a href="#'+k+'"'+(k===key?' aria-current="page"':'')+'><small>'+rooms[k].figure+'</small>'+rooms[k].title+'</a></li>').join('');
+  page.innerHTML='<div class="apartment"><nav class="index" aria-label="Location"><h2>Location</h2><ol>'+index+'</ol></nav><div class="room-stage"><div class="viewport"><div class="scene">'+picture(key)+spots+'</div></div></div></div><div id="mobile"><span></span><button></button></div>';
   const view=$('.viewport');
   // Each return to a room starts at a different point in its panorama.
   const start=roomStarts[key]=((roomStarts[key] ?? Math.random())+.382)%1;
@@ -170,7 +171,6 @@ function render() {
   if (inSection) showSection(key);
   else apartment(Object.hasOwn(rooms, key) ? key : city);
 
-  $('#name').href = '#' + city;
   for (const link of document.querySelectorAll('header a:not(#name)')) {
     if (link.hash === '#' + (inSection ? key : city)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

@@ -4,8 +4,8 @@ Personal website and blog for Alex Tsankov, powered by Hugo and the Typo theme.
 
 ## Structure
 
-- **Homepage**: Illustrated Lichtenstein apartments, rendered by `layouts/index.html` from `layouts/partials/apartments.html`
-- **Classic site**: Previous homepage at `/classic/` (`static/classic/index.html`)
+- **Homepage**: Profile with a still Traces background and a Lichtenstein mode at `/lichtenstein/`
+- **Classic site**: Original profile layout at `/classic/`, sharing `layouts/partials/profile.html` with the homepage
 - **Blog**: Hugo-powered blog using the Typo theme at `/blog/`
 - **Theme**: Uses the [Typo](https://github.com/tomfran/typo) Hugo theme
 
