@@ -1,0 +1,102 @@
+:root{color-scheme:light;--ink:#12100d;--paper:#fff4de;--yellow:#ffce00;--focus:#1744c6;background:var(--paper)}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#fff1d4;--paper:#181714;--focus:#91b9ff}
+:root[data-theme="dark"] .picture{filter:brightness(.78)}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:clamp(16px,1.45vw,25px) Arial,Helvetica,sans-serif;margin:0 auto;width:min(98vw,1850px);padding:min(1vw,1vh) 0}
+body{
+  height:100vh;
+  height:100dvh;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+#page{display:flex;flex-direction:column;min-width:0;min-height:0}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header,nav,footer,.spread{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 .8vw 1.1vw;border-bottom:2px solid}
+#name,h1{font-size:clamp(32px,min(4.75vw,8.5vh),90px);letter-spacing:-.045em;font-weight:800;line-height:1.04;-webkit-text-stroke:.008em}
+.cities{margin-top:.3em;font-weight:500;letter-spacing:-.035em}
+nav{gap:1.85vw;font-size:.93em;font-weight:600;letter-spacing:-.045em}
+nav a,.cities a,footer a,footer button{position:relative}
+:is(nav,.cities,footer) :is(a,button):hover,nav a[aria-current],.cities a[aria-current]{box-shadow:0 .24em var(--yellow)}
+.frieze{background:var(--ink);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='23'%3E%3Cpath d='M-5 18H14V5H42V18H61' stroke='black' stroke-width='8' fill='none'/%3E%3C/svg%3E") left center/auto 100% repeat-x;height:clamp(13px,1.55vw,26px);margin:.55vw 0 .25vw}
+.viewport{flex:1;min-height:0;container-type:size;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
+/* Apartment panoramas are approximately twice as wide as they are tall. */
+.scene{position:relative;flex:none;width:min(100%,199cqh);margin:auto;isolation:isolate}
+.picture{width:100%;display:block;object-fit:cover}
+.scene img{height:auto}
+.spot{position:absolute;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;cursor:pointer}
+.spot span{visibility:hidden;background:var(--yellow);color:#12100d;font:bold clamp(14px,1.3vw,23px) Arial,sans-serif;padding:.4em .6em;border:2px solid;box-shadow:3px 3px #111;white-space:nowrap;pointer-events:none}
+.spot:hover,.spot:focus-visible{z-index:3}
+.spot:hover span,.spot:focus-visible span,.reveal .spot span{visibility:visible}
+.spot:hover span{transform:rotate(-3deg)}
+footer{border-top:2px solid;margin-top:.55vw;padding:.7em .65em;font:clamp(14px,1.2vw,22px) 'Courier New',monospace;gap:1em}
+#caption{flex:1}
+#dark-mode{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
+#dark-mode::before{content:"";width:.8em;height:.8em;border:1px solid currentColor;border-radius:50%}
+#dark-mode[aria-checked="true"]::before{background:var(--yellow)}
+.spread{align-items:stretch;height:100%;min-height:0}
+.copy{width:55%;min-width:0;padding:clamp(12px,2vw,32px);overflow:auto}
+.spread .picture{min-width:0;width:45%;height:100%;border-left:2px solid}
+.copy h1{margin:.2em 0 .35em;font-size:clamp(36px,3.6vw,68px)}
+.copy h2,.back,.entries small{font:clamp(13px,1vw,18px)/1.3 'Courier New',monospace}
+.copy h2{margin:1.25em 0 .45em;text-transform:uppercase;letter-spacing:.06em}
+.copy p{font:clamp(16px,1.3vw,23px)/1.45 Georgia,serif;margin:.5em 0 1em;max-width:52ch}
+.copy a:not(.back,.profiles a){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.copy a:hover,.copy summary:hover{ text-decoration:underline;text-decoration-color:currentColor }
+.copy a:hover{background:var(--yellow);color:#12100d}
+.entries,.profiles{list-style:none;padding:0;margin:0}
+.entries li{display:grid;grid-template-columns:1fr auto;gap:.15em 1em;padding:.48em 0;border-top:1px solid}
+.entries li > :is(a,strong){grid-column:1;grid-row:1;justify-self:start;font-weight:650}
+.entries small{grid-column:2;grid-row:1}
+.entries li > span{grid-column:1/-1;font:clamp(15px,1.16vw,21px)/1.35 Georgia,serif}
+.copy details{margin-top:.65em;border-top:1px solid;padding:.65em 0}
+.copy summary{cursor:pointer;font-weight:600}
+.skills{font-size:.9em;line-height:1.4}
+.skills dt{font-weight:bold}
+.skills dd{margin:0 0 .7em}
+.text-link{font-size:.9em}
+.email{font-size:clamp(19px,2.1vw,38px);font-weight:bold;overflow-wrap:anywhere}
+.profiles{margin-top:1.5em}
+.profiles a{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3em 1em;padding:.8em 0;border-top:1px solid}
+.profiles span{font:clamp(13px,1.12vw,20px) 'Courier New',monospace}
+#mobile{display:none}
+@media(max-width:850px){
+ body{width:96vw;padding:3vw 0}
+ header{display:block;padding-bottom:12px}
+ #name{font-size:8.55vw}
+ .cities{font-size:18px}
+ nav{margin-top:1.4em;flex-wrap:wrap;gap:.5em .8em;font-size:clamp(12px,3.5vw,21px)}
+ .frieze{margin:7px 0 4px}
+ .spread{flex-direction:column;min-height:0}
+ .copy,.spread .picture{width:100%}
+ .copy{flex:1;padding:12px 4px}
+ .spread .picture{height:min(36vw,20dvh);min-height:0;flex:none;border:0;border-top:2px solid}
+ .entries li{gap:.2em .5em}
+ footer{flex-wrap:wrap;gap:13px;padding:12px 2px;font-size:13px}
+ #caption{flex-basis:100%}
+ footer a{margin-left:auto}
+ .scene:not(.fit){width:max(100%,min(200cqh,210vw))}
+ .spot span{font-size:12px}
+ .scene.fit .spot span{font-size:9px;padding:2px;box-shadow:none;border-width:1px;max-width:100%;white-space:normal;text-align:center}
+ #mobile{display:flex;justify-content:space-between;padding:10px 1px;font:13px monospace}
+}
+@media(max-width:850px) and (max-height:700px){
+ .spread .picture{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body{padding:4px 0}
+ header{display:flex;flex-wrap:wrap;gap:4px 12px;padding-bottom:5px}
+ #name{font-size:clamp(22px,3.4vw,38px)}
+ .cities{font-size:14px}
+ nav{margin:0;gap:1em;font-size:14px}
+ .frieze{height:12px;margin:3px 0}
+ #mobile{padding:4px 1px}
+ footer{gap:.75em;padding:5px 2px}
+ #caption{flex:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .spread,.viewport{animation:print .24s ease-out}
+ @keyframes print{from{opacity:.58}to{opacity:1}}
+}
