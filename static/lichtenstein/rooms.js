@@ -41,8 +41,15 @@ const sections = {
   visualizations: {name:'Visuals', picture:'visuals'},
   contact: {name:'Contact', picture:'ldn', focus:'80% center'}
 };
-let city='ny', show=false, fit=true;
-let rotating=true, roomVisible=true, rotationTimer;
+const mobileLayout=matchMedia('(max-width:850px)');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const roomStarts={};
+let city='ny', show=false, fit=!mobileLayout.matches;
+let rotating=true, roomVisible=true, rotationTimer, sectionObserver;
+let panFrame, panRoom;
+function stopPan(){
+  cancelAnimationFrame(panFrame);
+}
 function scheduleRotation(){
   clearTimeout(rotationTimer);
   if (!rotating || !roomVisible || document.hidden) return;
@@ -58,8 +65,18 @@ if (rotationButton) rotationButton.onclick=()=>{
   rotating=!rotating;
   rotationButton.textContent=rotating?'Pause rotation':'Resume rotation';
   scheduleRotation();
+  if (rotating) panRoom?.();
+  else stopPan();
 };
-document.addEventListener('visibilitychange',scheduleRotation);
+document.addEventListener('visibilitychange',()=>{
+  scheduleRotation();
+  if (document.hidden) stopPan();
+  else panRoom?.();
+});
+reducedMotion.addEventListener('change',()=>{
+  stopPan();
+  panRoom?.();
+});
 function picture(key, focus='center'){
   const [file,alt]=art[key];
   return '<img class="picture" src="/lichtenstein/'+file+'.webp" alt="'+alt+'" style="object-position:'+focus+'">';
@@ -77,12 +94,34 @@ function apartment(key){
     return '<a class="spot" href="'+url+'" aria-label="'+label+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"><span>'+label+'</span></a>';
   }).join('');
   page.innerHTML='<div class="viewport"><div class="scene">'+picture(key)+spots+'</div></div><div id="mobile"><span></span><button></button></div>';
+  const view=$('.viewport');
+  // Each return to a room starts at a different point in its panorama.
+  const start=roomStarts[key]=((roomStarts[key] ?? Math.random())+.382)%1;
+  function drift(){
+    stopPan();
+    if (fit || !mobileLayout.matches || reducedMotion.matches || !rotating || document.hidden) return;
+    const from=view.scrollLeft, range=view.scrollWidth-view.clientWidth;
+    const distance=Math.min(range*.2,view.clientWidth*.25);
+    const to=Math.max(0,Math.min(range,from+(from<range/2?distance:-distance)));
+    if (to===from) return;
+    let began;
+    function step(time){
+      began ??= time;
+      const progress=Math.min(1,(time-began)/5000);
+      view.scrollLeft=from+(to-from)*progress;
+      if (progress<1) panFrame=requestAnimationFrame(step);
+    }
+    panFrame=requestAnimationFrame(step);
+  }
+  panRoom=drift;
+  for (const event of ['pointerdown','wheel','focusin']) view.addEventListener(event,stopPan,{passive:true});
   function frame(){
+    stopPan();
     $('.scene').classList.toggle('fit',fit);
     $('#mobile span').textContent=fit?'Tap an object':'Swipe to explore ↔';
     $('#mobile button').textContent=fit?'Zoom in +':'Fit room −';
-    const view=$('.viewport');
-    view.scrollLeft=(view.scrollWidth-view.clientWidth)*(key==='ny' ? .03 : .98);
+    view.scrollLeft=(view.scrollWidth-view.clientWidth)*(mobileLayout.matches?start:(key==='ny' ? .03 : .98));
+    drift();
   }
   $('#mobile button').onclick=()=>{fit=!fit;frame()};
   frame();paintHints();
@@ -90,15 +129,29 @@ function apartment(key){
 }
 function showSection(key) {
   const section = sections[key];
-  page.innerHTML = '<div class="spread"><article class="copy"><a class="back">← The apartment</a><h1></h1></article>'
+  page.innerHTML = '<div class="spread"><div class="copy-panel"><article class="copy" tabindex="0"><div class="copy-content"><a class="back">← The apartment</a><h1></h1></div></article><button class="scroll-cue" type="button" hidden>Scroll for more ↓</button></div>'
     + picture(section.picture, section.focus) + '</div>';
   $('.back').href = '#' + city;
   $('h1').textContent = section.name;
-  $('.copy').append(document.getElementById(key + '-content').content.cloneNode(true));
+  $('.copy-content').append(document.getElementById(key + '-content').content.cloneNode(true));
+  const copy=$('.copy'), cue=$('.scroll-cue');
+  copy.setAttribute('aria-label',section.name);
+  function updateScrollCue(){
+    cue.hidden=copy.scrollHeight-copy.clientHeight-copy.scrollTop<=3;
+  }
+  copy.addEventListener('scroll',updateScrollCue,{passive:true});
+  cue.onclick=()=>copy.scrollBy({top:copy.clientHeight*.7,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  sectionObserver=new ResizeObserver(updateScrollCue);
+  sectionObserver.observe(copy);
+  sectionObserver.observe($('.copy-content'));
+  updateScrollCue();
   $('#caption').textContent = section.name + ' · Alex Tsankov';
 }
 
 function render() {
+  stopPan();
+  panRoom=null;
+  sectionObserver?.disconnect();
   const hash = location.hash.slice(1);
   // Keep bookmarks to the previous about page useful.
   const aliases = {about:'resume'};

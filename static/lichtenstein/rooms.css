@@ -37,7 +37,9 @@ footer{border-top:2px solid;margin-top:.55vw;padding:.7em .65em;font:clamp(14px,
 #dark-mode::before{content:"";width:.8em;height:.8em;border:1px solid currentColor;border-radius:50%}
 #dark-mode[aria-checked="true"]::before{background:var(--yellow)}
 .spread{align-items:stretch;height:100%;min-height:0}
-.copy{width:55%;min-width:0;padding:clamp(12px,2vw,32px);overflow:auto}
+.copy-panel{position:relative;width:55%;min-width:0;min-height:0}
+.copy{width:100%;height:100%;min-width:0;padding:clamp(12px,2vw,32px);overflow:auto}
+.scroll-cue{display:none}
 .spread .picture{min-width:0;width:45%;height:100%;border-left:2px solid}
 .copy h1{margin:.2em 0 .35em;font-size:clamp(36px,3.6vw,68px)}
 .copy h2,.back,.entries small{font:clamp(13px,1vw,18px)/1.3 'Courier New',monospace}
@@ -70,8 +72,10 @@ footer{border-top:2px solid;margin-top:.55vw;padding:.7em .65em;font:clamp(14px,
  nav{margin-top:1.4em;flex-wrap:wrap;gap:.5em .8em;font-size:clamp(12px,3.5vw,21px)}
  .frieze{margin:7px 0 4px}
  .spread{flex-direction:column;min-height:0}
- .copy,.spread .picture{width:100%}
- .copy{flex:1;padding:12px 4px}
+ .copy-panel,.spread .picture{width:100%}
+ .copy-panel{flex:1}
+ .copy{padding:12px 4px 52px}
+ .scroll-cue:not([hidden]){display:block;position:absolute;bottom:0;left:0;width:100%;padding:8px;background:var(--paper);font:12px 'Courier New',monospace;text-align:center;min-height:32px}
  .spread .picture{height:min(36vw,20dvh);min-height:0;flex:none;border:0;border-top:2px solid}
  .entries li{gap:.2em .5em}
  footer{flex-wrap:wrap;gap:13px;padding:12px 2px;font-size:13px}
