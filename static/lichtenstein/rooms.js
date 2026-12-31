@@ -4,6 +4,7 @@ const art = {
   ny: ['new-york', 'A yellow telephone, a computer and a window onto Manhattan'],
   mi: ['milano', 'A film camera and a blue sofa overlooking a Milan tram'],
   ldn: ['london', 'A green Chesterfield sofa, a piano and a tea service overlooking St Paul’s Cathedral in London'],
+  boulder: ['boulder', 'A yellow lounge chair, a red bicycle and a map on a coffee table overlooking Boulder’s Flatirons'],
   study: ['study', 'A drafting table by a New York loft window'],
   visuals: ['visuals', 'An artist’s loft with blue geometric line art on an easel overlooking the Empire State Building'],
   library: ['library', 'A red typewriter in a Milan reading room']
@@ -26,6 +27,12 @@ const rooms = {
     ['#academia','Academia',64,27,10,31],
     ['#resume','Résumé',53,51,15,19], ['#visualizations','Visuals',79,2,17,34],
     ['/blog/','Blog',55,74,13,13], ['#contact','Contact',37,68,15,18]
+  ]},
+  boulder: {title:'Boulder',figure:'04',spots:[
+    ['#ny','Visit New York',16,3,21,57], ['#mi','Visit Milano',39,3,28,57],
+    ['#ldn','Visit London',75,10,24,32], ['#resume','Résumé',34,83,30,17],
+    ['#academia','Academia',85,43,7,12], ['#visualizations','Visuals',63,87,6,10],
+    ['/blog/','Blog',73,47,11,7], ['#contact','Contact',25,84,9,14]
   ]}
 };
 const sections = {
@@ -35,6 +42,24 @@ const sections = {
   contact: {name:'Contact', picture:'ldn', focus:'80% center'}
 };
 let city='ny', show=false, fit=true;
+let rotating=true, roomVisible=true, rotationTimer;
+function scheduleRotation(){
+  clearTimeout(rotationTimer);
+  if (!rotating || !roomVisible || document.hidden) return;
+  rotationTimer=setTimeout(()=>{
+    const cities=Object.keys(rooms);
+    const next=cities[(cities.indexOf(city)+1)%cities.length];
+    history.replaceState(null,'','#'+next);
+    render();
+  },5000);
+}
+const rotationButton=$('#rotation');
+if (rotationButton) rotationButton.onclick=()=>{
+  rotating=!rotating;
+  rotationButton.textContent=rotating?'Pause rotation':'Resume rotation';
+  scheduleRotation();
+};
+document.addEventListener('visibilitychange',scheduleRotation);
 function picture(key, focus='center'){
   const [file,alt]=art[key];
   return '<img class="picture" src="/lichtenstein/'+file+'.webp" alt="'+alt+'" style="object-position:'+focus+'">';
@@ -79,6 +104,8 @@ function render() {
   const aliases = {about:'resume'};
   const key = Object.hasOwn(aliases, hash) ? aliases[hash] : hash;
   const inSection = Object.hasOwn(sections, key);
+  roomVisible = !inSection;
+  if (rotationButton) rotationButton.hidden = inSection;
   $('#hints').hidden = inSection;
   if (inSection) showSection(key);
   else apartment(Object.hasOwn(rooms, key) ? key : city);
@@ -90,6 +117,7 @@ function render() {
   }
   document.title = (inSection ? sections[key].name : rooms[city].title) + ' · Alex Tsankov';
   window.scrollTo(0, 0);
+  scheduleRotation();
 }
 addEventListener('hashchange', render);
 addEventListener('keydown', e => { if (e.key === 'Escape') location.hash = city; });
