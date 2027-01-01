@@ -1,10 +1,10 @@
 # Alex Tsankov
 
-> Professional profile and technical writing by Alex Tsankov (also known as antsankov), a senior site reliability and software engineer specializing in infrastructure and platforms for scientific, financial, and legal systems.
+> Professional profile and technical writing by Alex Tsankov (also known as antsankov), an AI infrastructure, MLOps, and distributed systems engineer specializing in compute infrastructure, high-performance LLM inference, and site reliability engineering for scientific, financial, and legal systems.
 
 ## Professional profile
 
-- [Alex Tsankov — professional profile](https://antsankov.com/index.md): Specialization in infrastructure and platforms for scientific, financial, and legal systems; career history, technical skills, education, selected work, identity links, and contact guidance.
+- [Alex Tsankov | AI Infrastructure, MLOps & Distributed Systems Engineer](https://antsankov.com/index.md): Professional focus, career history, technical skills, education, selected work, identity links, and contact guidance.
 
 ## Writing
 

@@ -1,11 +1,8 @@
 {{- $profile := site.Data.profile -}}
-{{- $profileURLs := slice -}}
-{{- range $profile.profiles -}}
-  {{- $profileURLs = $profileURLs | append .url -}}
-{{- end -}}
+{{- $profileTitle := partial "profile-title.html" . -}}
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Alex Tsankov{{ if .IsHome }} — Professional profile{{ else }} — Classic site{{ end }}</title>
+    <title>{{ $profileTitle }}{{ if not .IsHome }} — Classic site{{ end }}</title>
     <meta name="keywords" content="antsankov,Alex Tsankov,Alexander Tsankov,ETC,Ethereum Classic,Resume,open source,developer,personal,github">
     <meta name="description" content="{{ $profile.about }}">
     <meta name="author" content="Alex Tsankov">
@@ -16,7 +13,7 @@
     <meta property="og:type" content="profile">
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:site_name" content="antsankov.com">
-    <meta property="og:title" content="Alex Tsankov — Scientific, Financial &amp; Legal Infrastructure Engineer">
+    <meta property="og:title" content="{{ $profileTitle }}">
     <meta property="og:description" content="{{ $profile.about }}">
     <meta property="og:image" content="https://antsankov.com/assets/share-traces.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -24,43 +21,10 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Blue line traces joining three moving points">
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $profileTitle }}">
+    <meta name="twitter:description" content="{{ $profile.about }}">
     <meta name="twitter:image" content="https://antsankov.com/assets/share-traces.jpg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "ProfilePage",
-          "@id": "https://antsankov.com/#profile",
-          "url": "https://antsankov.com/",
-          "name": "Alex Tsankov — Finance, Tax & Legal Infrastructure Engineer",
-          "description": {{ $profile.about | jsonify | safeJS }},
-          "dateModified": "2026-06-28",
-          "mainEntity": { "@id": "https://antsankov.com/#alex-tsankov" },
-          "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Alex Tsankov", "item": "https://antsankov.com/" }
-            ]
-          }
-        },
-        {
-          "@type": "Person",
-          "@id": "https://antsankov.com/#alex-tsankov",
-          "name": "Alex Tsankov",
-          "alternateName": ["Alexander Tsankov", "antsankov"],
-          "url": "https://antsankov.com/",
-          "image": "https://antsankov.com/assets/profile.png",
-          "jobTitle": "Senior Site Reliability Engineer and Software Engineer",
-          "worksFor": { "@type": "Organization", "name": "Bloomberg LP", "url": "https://www.bloomberg.com/" },
-          "affiliation": { "@type": "CollegeOrUniversity", "name": "Columbia University" },
-          "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Colorado Boulder" },
-          "knowsAbout": ["Financial infrastructure", "Tax infrastructure", "Legal infrastructure", "Financial technology", "Site reliability engineering", "Software engineering", "Cloud infrastructure", "Distributed systems", "Cybersecurity", "Kubernetes", "Linux", "Amazon Web Services", "Google Cloud Platform", "Python", "Go", "Applied artificial intelligence", "Large language models"],
-          "sameAs": {{ $profileURLs | jsonify | safeJS }}
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json">{{ partial "profile-schema.html" . | jsonify | safeJS }}</script>
     <link rel="stylesheet" href="/assets/base.css">
     <link rel="stylesheet" href="/assets/skeleton.css">
     <link rel="stylesheet" href="/assets/fork.css" />
@@ -138,7 +102,7 @@
             <tr>
             <th scope="row">Email</th>
             <td>
-              <span id="obf">{{ $profile.email }}</span>
+              <a href="mailto:{{ $profile.contactEmail }}">{{ $profile.email }}</a>
             </td>
           </tr>
           {{ range $profile.profiles }}
@@ -146,12 +110,35 @@
           {{ end }}
         </tbody></table>
         </section>
+        <details class="profile-details" id="professional-inquiries">
+          <summary>Professional inquiries</summary>
+          <h4>Specializations</h4>
+          <ul class="square">
+            {{ range $profile.professionalInquiries.specializations }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          <p>{{ $profile.professionalInquiries.contactGuidance }}</p>
+        </details>
         <h3>Open Source Projects</h3>
         <ul class="square">
           {{ range $profile.projects }}
           <li><strong><a href="{{ .url }}">{{ .name }}</a></strong>: {{ .description }}</li>
           {{ end }}
         </ul>
+        <details class="profile-details" id="selected-work">
+          <summary>Selected AI infrastructure work</summary>
+          {{ range $profile.selectedWork }}
+          <h4 id="project-{{ .name | anchorize }}">{{ .name }}</h4>
+          <p>{{ .description }} <small>— {{ .organization }}</small></p>
+          {{ end }}
+        </details>
+        <details class="profile-details">
+          <summary>Technical articles</summary>
+          <ul class="square">
+            {{ range where site.RegularPages.ByDate.Reverse "Section" "blog" }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+          </ul>
+        </details>
         <h3>Hobbies</h3>
         <p>{{ delimit $profile.hobbies ", " }}</p>
       </div>

@@ -10,7 +10,7 @@ author: Alex Tsankov
 
 ## About the author
 
-Alex Tsankov is a senior site reliability and software engineer specializing in infrastructure and platforms for scientific, financial, and legal systems. See his [professional profile](https://antsankov.com/index.md) and [LinkedIn](https://www.linkedin.com/in/antsankov/).
+{{ site.Data.profile.name }} is an {{ site.Data.profile.about }} See his [professional profile](https://antsankov.com/index.md) and [LinkedIn](https://www.linkedin.com/in/antsankov/).
 
 ## Sitemap
 

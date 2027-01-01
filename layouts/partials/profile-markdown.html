@@ -1,5 +1,5 @@
 {{- $profile := site.Data.profile -}}
-# {{ $profile.name }}
+# {{ partial "profile-title.html" . | safeHTML }}
 
 {{ $profile.about }}
 
@@ -30,14 +30,34 @@
 {{ end }}
 ## Selected work
 
+{{ range $profile.selectedWork -}}
+- **{{ .name }} — {{ .organization }}:** {{ .description }}
+{{ end }}
+### Open source
+
 {{ range $profile.projects -}}
 - [{{ .name }}]({{ .url }}): {{ .description }}
 {{ end -}}
 - [Blog]({{ "blog/" | absURL }})
 
+### Technical articles
+
+{{ range where site.RegularPages.ByDate.Reverse "Section" "blog" -}}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }})
+{{ end }}
+## Professional inquiries
+
+### Specializations
+
+{{ range $profile.professionalInquiries.specializations -}}
+- {{ . }}
+{{ end }}
+{{ $profile.professionalInquiries.contactGuidance }}
+
 ## Identity and contact
 
 - Website: [{{ site.Title }}]({{ site.BaseURL }})
+- Email: [{{ $profile.contactEmail }}](mailto:{{ $profile.contactEmail }})
 {{ range $profile.profiles -}}
 - {{ .label }}: [{{ .handle }}]({{ .url }})
 {{ end }}

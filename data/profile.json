@@ -1,7 +1,8 @@
 {
   "name": "Alex Tsankov",
+  "professionalTitle": "AI Infrastructure, MLOps & Distributed Systems Engineer",
   "handle": "antsankov",
-  "about": "Senior Site Reliability Engineer (SRE) and software architect. Specialized in deploying compute infrastructure and building platforms for scientific, financial, and legal systems.",
+  "about": "AI infrastructure, MLOps, and distributed systems engineer specializing in compute infrastructure, high-performance LLM inference, and site reliability engineering for scientific, financial, and legal systems.",
   "portrait": "/assets/profile.png",
   "email": "tsankov.jobs ꓮТ gmail DՕТ com",
   "professionalFocus": [
@@ -174,5 +175,32 @@
     "Regenerative Agriculture",
     "Live Music",
     "Museums"
+  ],
+  "contactEmail": "tsankov.jobs@gmail.com",
+  "professionalInquiries": {
+    "specializations": [
+      "LLM inference, gateways, and production AI reliability",
+      "RAG, retrieval platforms, and AI evaluation",
+      "GPU infrastructure, Kubernetes, and MLOps",
+      "Site reliability, observability, and infrastructure automation"
+    ],
+    "contactGuidance": "Contact me by email or LinkedIn to discuss project scope, engagement type, location, and availability."
+  },
+  "selectedWork": [
+    {
+      "name": "Enterprise LLM gateway",
+      "organization": "Bloomberg LP",
+      "description": "Routing and reliability across AWS, Azure, and bare-metal inference providers for Bloomberg Law AI products."
+    },
+    {
+      "name": "Retrieval and RAG platform",
+      "organization": "Bloomberg LP",
+      "description": "PostgreSQL and pgvector retrieval over proprietary legal and tax datasets, with hybrid search and row-level access controls."
+    },
+    {
+      "name": "Production AI and GPU infrastructure",
+      "organization": "Bloomberg LP",
+      "description": "Operating AI infrastructure across Kubernetes, bare metal, OpenStack, AWS, and Azure using Helm, Terraform, and Ansible."
+    }
   ]
 }

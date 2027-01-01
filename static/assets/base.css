@@ -523,6 +523,7 @@ td{padding-bottom:.6em}th{width:6em;font-weight:700;text-align:left}
     margin: 0;
     font-size: clamp(2rem, 7.5vw, 2.875rem);
     line-height: 1.08;
+    font-family: Georgia, "Times New Roman", Helvetica, Arial, sans-serif;
 }
 .profile-masthead .masthead-title a {
     color: inherit;
@@ -538,6 +539,9 @@ body.dark .profile-masthead .masthead-title a {
     gap: .25rem clamp(.7rem, 2vw, 1.3rem);
     font: .95rem/1.5 monospace;
 }
+.profile-details { margin: 0 0 1.25rem; }
+.profile-details summary { cursor: pointer; line-height: 1.5; }
+.profile-details[open] summary { margin-bottom: .75rem; }
 .profile-masthead .profile-nav a {
     color: #2171b5;
     text-decoration: none;

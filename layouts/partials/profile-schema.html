@@ -1,0 +1,61 @@
+{{- $profile := site.Data.profile -}}
+{{- $personID := "#alex-tsankov" | absURL -}}
+{{- $personRef := dict "@id" $personID -}}
+{{- $graph := slice -}}
+{{- $sameAs := slice -}}
+{{- range $profile.profiles -}}
+  {{- $sameAs = $sameAs | append .url -}}
+{{- end -}}
+{{- $knowledge := $profile.professionalFocus | append (slice "AI infrastructure" "MLOps" "Distributed systems" "Site reliability engineering" "Scientific computing" "High-performance LLM inference") -}}
+{{- range $profile.skills -}}
+  {{- $knowledge = $knowledge | append .items -}}
+{{- end -}}
+{{- $affiliations := slice -}}
+{{- $currentEmployers := slice -}}
+{{- range $profile.experience -}}
+  {{- $organizationID := printf "#organization-%s" (.organization | anchorize) | absURL -}}
+  {{- $organizationRef := dict "@id" $organizationID -}}
+  {{- $graph = $graph | append (dict "@type" "Organization" "@id" $organizationID "name" .organization "url" .url) -}}
+  {{- $years := split .dates " – " -}}
+  {{- $role := dict "@type" "OrganizationRole" "roleName" .role "startDate" (index $years 0) "affiliation" $organizationRef -}}
+  {{- if eq (index $years 1) "Present" -}}
+    {{- $currentEmployers = $currentEmployers | append $organizationRef -}}
+  {{- else -}}
+    {{- $role = merge $role (dict "endDate" (index $years 1)) -}}
+  {{- end -}}
+  {{- $affiliations = $affiliations | append $role -}}
+{{- end -}}
+{{- $alumni := slice -}}
+{{- range $profile.education -}}
+  {{- $schoolID := printf "#education-%s" (.school | anchorize) | absURL -}}
+  {{- $graph = $graph | append (dict "@type" "CollegeOrUniversity" "@id" $schoolID "name" .school) -}}
+  {{- $alumni = $alumni | append (dict "@id" $schoolID) -}}
+{{- end -}}
+{{- $events := slice -}}
+{{- range $profile.lecturing -}}
+  {{- $eventID := printf "#speaking-%s-%v" (.title | anchorize) .year | absURL -}}
+  {{- $graph = $graph | append (dict "@type" "EducationEvent" "@id" $eventID "name" .title "startDate" (printf "%v" .year) "organizer" (dict "@type" "EducationalOrganization" "name" .venue) "performer" $personRef) -}}
+  {{- $events = $events | append (dict "@id" $eventID) -}}
+{{- end -}}
+{{- $workRefs := slice -}}
+{{- range $profile.projects -}}
+  {{- $projectID := printf "#open-source-%s" (.name | anchorize) | absURL -}}
+  {{- $graph = $graph | append (dict "@type" "SoftwareSourceCode" "@id" $projectID "name" .name "description" .description "codeRepository" .url "url" .url "contributor" $personRef) -}}
+  {{- $workRefs = $workRefs | append (dict "@id" $projectID) -}}
+{{- end -}}
+{{- range $profile.selectedWork -}}
+  {{- $workID := printf "#project-%s" (.name | anchorize) | absURL -}}
+  {{- $graph = $graph | append (dict "@type" "CreativeWork" "@id" $workID "name" .name "description" .description "creditText" .organization "contributor" $personRef) -}}
+  {{- $workRefs = $workRefs | append (dict "@id" $workID) -}}
+{{- end -}}
+{{- $articles := slice -}}
+{{- range where site.RegularPages.ByDate.Reverse "Section" "blog" -}}
+  {{- $article := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "url" .Permalink "headline" .Title "description" .Description "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" $personRef -}}
+  {{- $graph = $graph | append $article -}}
+  {{- $articles = $articles | append (dict "@id" (index $article "@id")) -}}
+{{- end -}}
+{{- $contact := dict "@type" "ContactPoint" "contactType" "Professional inquiries" "email" $profile.contactEmail "url" ("#contact" | absURL) -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" $profile.name "alternateName" (slice "Alexander Tsankov" $profile.handle) "url" site.BaseURL "image" ($profile.portrait | absURL) "description" $profile.about "jobTitle" $profile.professionalTitle "worksFor" $currentEmployers "affiliation" $affiliations "alumniOf" $alumni "knowsAbout" ($knowledge | uniq) "sameAs" $sameAs "performerIn" $events "contactPoint" $contact "email" $profile.contactEmail "mainEntityOfPage" (dict "@id" ("#profile" | absURL)) -}}
+{{- $profilePage := dict "@type" "ProfilePage" "@id" ("#profile" | absURL) "url" site.BaseURL "name" (partial "profile-title.html" .) "description" $profile.about "mainEntity" $personRef "mentions" ($articles | append $workRefs) -}}
+{{- $graph = $graph | append $person | append $profilePage -}}
+{{- return (dict "@context" "https://schema.org" "@graph" $graph) -}}
