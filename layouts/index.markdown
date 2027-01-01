@@ -15,10 +15,15 @@ Alex Tsankov, also known online as **antsankov**, is a senior site reliability a
 - Tax infrastructure and software systems
 - Legal infrastructure and software systems
 - Site reliability engineering and production operations
-- Cloud and platform infrastructure: Linux, AWS, Google Cloud, Kubernetes, Docker, load balancing, CDNs, Jenkins, Ansible, and Bash
-- Software engineering: Go, Python, Java, JavaScript, Django, Express.js, MongoDB, and PostgreSQL
-- Applied AI infrastructure: large language models, LLaMA, llama.cpp, CUDA, ETL pipelines, Jupyter, GPUs, and DGX SuperPOD systems
 - Cybersecurity, international affairs, and finance
+
+## Skills
+
+- **Programming:** Python, Go, TypeScript, Java
+- **AI Engineering:** LLM systems, RAG, agents, embeddings, rerankers, OCR, LLM evaluation, LoRA/PEFT, PyTorch, ONNX, LangSmith, llama.cpp/GGUF, SageMaker
+- **Backend & Data:** FastAPI, PostgreSQL, pgvector, Solr, Redis, REST APIs, Databricks
+- **Cloud & Platform:** AWS, Azure, GCP, Kubernetes, Docker, Terraform, Helm, OpenStack, NVIDIA DGX, Ansible
+- **Observability & Security:** Grafana, Prometheus, Istio, IAM, RBAC, auditability
 
 ## Experience
 

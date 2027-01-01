@@ -4,6 +4,7 @@
           <a href="/">/home</a> 
           {{ if ne .Layout "classic" }}<a href="/visuals/"{{ if eq .Layout "visuals" }} aria-current="page"{{ end }}>/visuals</a>{{ end }}
           <a href="/blog/">/blog</a>
+          <a href="{{ if eq .Layout "visuals" }}/{{ end }}#contact">/contact</a>
         </h4>
         <hr>
       </div>
