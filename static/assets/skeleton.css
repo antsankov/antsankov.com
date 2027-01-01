@@ -272,7 +272,10 @@
     .container .twelve.columns,
     .container .two-thirds.column,
     .container .two.columns {
-        width: 300px;
+        width: 100%;
+    }
+    .container {
+        width: calc(100% - 32px);
     }
     .container .column,
     .container .columns {
@@ -296,34 +299,7 @@
         padding-left: 0;
     }
 }
-@media only screen and (min-width: 480px) and (max-width: 767px) {
-    .container,
-    .container .eight.columns,
-    .container .eleven.columns,
-    .container .fifteen.columns,
-    .container .five.columns,
-    .container .four.columns,
-    .container .fourteen.columns,
-    .container .nine.columns,
-    .container .one-third.column,
-    .container .one.column,
-    .container .one.columns,
-    .container .seven.columns,
-    .container .six.columns,
-    .container .sixteen.columns,
-    .container .ten.columns,
-    .container .thirteen.columns,
-    .container .three.columns,
-    .container .twelve.columns,
-    .container .two-thirds.column,
-    .container .two.columns {
-        width: 420px;
-    }
-    .container .column,
-    .container .columns {
-        margin: 0;
-    }
-}
+
 .clear,
 .clearfix:after,
 .clearfix:before,

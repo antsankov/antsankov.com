@@ -1,23 +1,42 @@
-<button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">☀︎</button>
+<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" onclick="toggleTheme()">☀︎</button>
 <script>
-      // Theme toggle function
-      function toggleTheme() {
-        const body = document.body;
-        const isDark = body.classList.contains('dark');
-        body.classList.remove('dark', 'light', 'auto');
-        body.classList.add(isDark ? 'light' : 'dark');
-        updateThemeButton();
-      }
-      
-      function updateThemeButton() {
-        const button = document.getElementById('theme-toggle');
-        if (button) {
-          button.textContent = document.body.classList.contains('dark') ? '☀︎' : '☾︎';
-          button.title = document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode';
-          button.setAttribute('aria-label', button.title);
-        }
-      }
-      
-      // Initialize button text on load
-      window.addEventListener('DOMContentLoaded', updateThemeButton);
-    </script>
+  function applyProfileTheme(theme) {
+    document.body.classList.remove('dark', 'light', 'auto');
+    document.body.classList.add(theme);
+    document.documentElement.style.colorScheme = theme;
+    const background = theme === 'light' ? '#fdf6e3' : '#1a1a1a';
+    document.documentElement.style.backgroundColor = background;
+    document.body.style.backgroundColor = background;
+    document.documentElement.style.setProperty('--profile-background', background);
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', background);
+    const button = document.getElementById('theme-toggle');
+    const isDark = theme === 'dark';
+    button.textContent = isDark ? '☀︎' : '☾︎';
+    button.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    button.setAttribute('aria-label', button.title);
+  }
+
+  function restoreProfileTheme() {
+    let theme = document.body.classList.contains('light') ? 'light' : 'dark';
+    try {
+      const saved = localStorage.getItem('profile-theme');
+      if (saved === 'light' || saved === 'dark') theme = saved;
+    } catch {
+      // Theme switching still works when browser storage is unavailable.
+    }
+    applyProfileTheme(theme);
+  }
+
+  function toggleTheme() {
+    const theme = document.body.classList.contains('dark') ? 'light' : 'dark';
+    applyProfileTheme(theme);
+    try {
+      localStorage.setItem('profile-theme', theme);
+    } catch {
+      // Keep the selected theme for this page when storage is unavailable.
+    }
+  }
+
+  restoreProfileTheme();
+  window.addEventListener('pageshow', restoreProfileTheme);
+</script>

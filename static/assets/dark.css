@@ -116,6 +116,29 @@ body.dark blockquote {
   font-size: 24px;
   text-decoration: none;
   z-index: 1000;
+  touch-action: manipulation;
+}
+
+.theme-toggle,
+.theme-toggle:hover,
+.theme-toggle:active {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-shadow: none;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+}
+
+@media (max-width: 767px) {
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+  }
 }
 
 /* Fork ribbon visibility */

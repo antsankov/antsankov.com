@@ -7,51 +7,52 @@ html:has(body.light .trace-print) {
   background: #fdf6e3;
   color-scheme: light;
 }
-body:has(.trace-print) {
-  background: transparent;
-}
-
 .trace-print {
   position: fixed;
   inset: 0;
   pointer-events: none;
+  /* Keep the viewport background opaque for Safari's toolbar sampling. */
+  background-color: var(--profile-background, #1a1a1a);
+}
+.trace-print::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--trace-art) right -12vw top -8vh / min(66vw, 950px) auto no-repeat,
               var(--trace-art) left -24vw bottom -28vh / 54vw auto no-repeat;
   opacity: .42;
   mask-image: linear-gradient(90deg, #000, #0003 28%, #0003 65%, #000);
 }
-body.light .trace-print { opacity: .32; }
+body.light .trace-print::before { opacity: .32; }
 @media (max-width: 767px) {
   /* Bottom-left print uses a copy whose lines continue past the original
      edge and fade out (same scale and placement as the original). */
-  .trace-print {
+  .trace-print::before {
     background: var(--trace-art) right -48vw top -4vh / 95vw auto no-repeat,
                 url('/assets/trace-print-reach.svg') left -68vw bottom -10vh / 242vw auto no-repeat;
   }
 }
 
-@media (min-width: 768px) {
-  .contact-card {
-    position: relative;
-    padding: 8px 4px 5px;
-    margin-bottom: 24px;
-  }
-  .contact-card:has(#contact:target)::after {
-    content: "";
-    position: absolute;
-    inset: -8px;
-    padding: 3px;
-    border: 1px solid #6882fe80;
-    border-radius: 8px;
-    background: var(--trace-art) 0 0 / 128px auto repeat, #6882fe25;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    animation: contact-highlight-expiry .5s linear 2.5s forwards;
-  }
-  @keyframes contact-highlight-expiry { to { opacity: 0; } }
+.contact-card {
+  position: relative;
+  padding: 8px 4px 5px;
+  margin-bottom: 24px;
 }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+.contact-card:has(#contact:target)::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  padding: 3px;
+  border: 1px solid #6882fe80;
+  border-radius: 8px;
+  background: var(--trace-art) 0 0 / 128px auto repeat, #6882fe25;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: contact-highlight-expiry .5s linear 2.5s forwards;
+}
+@keyframes contact-highlight-expiry { to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
   .contact-card:has(#contact:target)::after {
     animation: contact-trace 3s linear, contact-highlight-expiry .5s linear 2.5s forwards;
   }
@@ -64,6 +65,26 @@ body:has([data-human-switch]:not([hidden])) > .container {
   padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
 }
 body:has(.agent-view[open]) { overflow: hidden; }
+:root {
+  --agent-surface: #191a1c;
+  --agent-text: #e5dfd5;
+  --agent-border: #777;
+  --agent-accent: #8fb5ff;
+  --agent-selected: #25314a;
+  --agent-reader: #101112;
+  --agent-reader-text: #d9d1c3;
+  --agent-copy: #151617;
+}
+body.light {
+  --agent-surface: #fdf6e3;
+  --agent-text: #40372b;
+  --agent-border: #938b7a;
+  --agent-accent: #3e559b;
+  --agent-selected: #e0e6f5;
+  --agent-reader: #fdf6e3;
+  --agent-reader-text: #40372b;
+  --agent-copy: #f5edd9;
+}
 .agent-switch {
   position: fixed;
   z-index: 10;
@@ -71,17 +92,23 @@ body:has(.agent-view[open]) { overflow: hidden; }
   left: 50%;
   transform: translateX(-50%);
   padding: 3px;
-  border: 1px solid #777;
+  border: 1px solid var(--agent-border);
   border-radius: 999px;
-  background: #191a1c;
+  background: var(--agent-surface);
   display: inline-flex;
 }
 .agent-switch[hidden] { display: none; }
+@media (max-width: 767px) {
+  .agent-switch {
+    transform: translateX(-50%) scale(.9);
+    transform-origin: bottom center;
+  }
+}
 .agent-switch button, .agent-copy {
   margin: 0;
   font: 11px/1 monospace;
   letter-spacing: .08em;
-  color: #e5dfd5;
+  color: var(--agent-text);
   background: transparent;
   border: 1px solid transparent;
   text-shadow: none;
@@ -103,8 +130,8 @@ body:has(.agent-view[open]) { overflow: hidden; }
   border: 1px solid currentColor;
 }
 .agent-switch button[aria-pressed="true"] {
-  color: #8fb5ff;
-  background: #25314a;
+  color: var(--agent-accent);
+  background: var(--agent-selected);
   border-color: currentColor;
 }
 .agent-switch button[aria-pressed="true"]::before { background: currentColor; }
@@ -119,14 +146,14 @@ body:has(.agent-view[open]) { overflow: hidden; }
   box-sizing: border-box;
   border: 0;
   padding: 5rem clamp(1rem, 5vw, 3.5rem);
-  background: #101112;
-  color: #d9d1c3;
+  background: var(--agent-reader);
+  color: var(--agent-reader-text);
   overflow: auto;
 }
 .agent-view pre {
   max-width: 60rem;
   margin: 0 auto;
-  border-left: 5px solid #6882fe;
+  border-left: 5px solid var(--agent-accent);
   padding-left: clamp(.8rem, 3vw, 1.75rem);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -137,9 +164,12 @@ body:has(.agent-view[open]) { overflow: hidden; }
   position: fixed;
   right: 1rem;
   top: 1rem;
-  border-color: #777;
+  border-color: var(--agent-border);
   border-radius: 8px;
-  background: #151617;
+  background: var(--agent-copy);
   padding: .8rem;
 }
-.agent-copy:hover, .agent-switch button:hover { color: #fff; background: #25314a; }
+.agent-copy:hover, .agent-switch button:hover {
+  color: var(--agent-accent);
+  background: var(--agent-selected);
+}
