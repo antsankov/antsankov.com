@@ -7,7 +7,7 @@ author: "Alex Tsankov"
 original_url: "https://antsankov.medium.com/the-oracle-problem-isnt-a-problem-and-why-smart-contracts-makes-insurance-better-for-everyone-8c979f09851c"
 ---
 
-![](https://cdn-images-1.medium.com/max/800/1*4G0pY-_VgMtjer7gRXT-nw.jpeg)
+![](/assets/blog/smart-contract-oracle-problem/image-01.jpeg)
 
 *The Oracle of Delphi.*
 
@@ -17,7 +17,7 @@ Most importantly- the framing of the “oracle problem” as a *problem* for sma
 
 It’s also pretty easy to figure out if an oracle is bad, it’s way harder to figure out if accounting is wrong. Let’s take a sample insurance contract. The contract is simple: if your house burns down pay out $500,000 to the owner. Now I want you think of what elements go into this contract. There are basically three: check if the policy is active, check if the house burned down, and if it did, pay out the policy holder.
 
-![](https://cdn-images-1.medium.com/max/759/1*RjBDq87ojYA0zDK9x-I55g.jpeg)
+![](/assets/blog/smart-contract-oracle-problem/image-02.jpeg)
 
 *You’re going to want your insurance as soon as possible.*
 
@@ -25,13 +25,13 @@ Let’s think about, in the current traditional system where the failure points 
 
 Let’s compare this to a second scenario that uses a smart contract: Because the smart contract keeps track of payments, has an address to dispense funds, and has built in state, it is only a matter of the local fire station **pushing** a state change, for the policy to activate and the payout to be made instantly to the individual. In fact, this makes an insurance agent completely unnecessary as the the fire department could simply push the state change directly, and give the funds to the victim as soon as possible.
 
-![](https://cdn-images-1.medium.com/max/640/1*hq5neGtQcQZ2-y5TqgpKvQ.jpeg)
+![](/assets/blog/smart-contract-oracle-problem/image-03.jpeg)
 
 *I think they’ll make good oracles.*
 
 If you believe the oracle problem is a problem, you would say “Well, the fire department could lie and fraudulently say your house didn’t burn down when it did.” Well, that’s more of an input/output problem than the contract’s problem. The contract can still be valid, and useful for maintaining the logic of the policy, even if your input, the fire department isn’t working. In fact, this is similar to saying that your program is broken because your keyboard isn’t working, for example it always inputs Y when you press N. The problem isn’t the computer or the program its running, it’s the keyboard which is providing the data, and like a bad oracle is easily replaceable.
 
-![](https://cdn-images-1.medium.com/max/400/1*6K3UUb-HlufSHfi8A2JYjQ.jpeg)
+![](/assets/blog/smart-contract-oracle-problem/image-04.jpeg)
 
 *I’m more worried about the insurance company…*
 

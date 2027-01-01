@@ -9,7 +9,7 @@ original_url: "https://antsankov.medium.com/domo-arigato-mr-roadboto-pt-1-introd
 
 If you’re a Coloradan who lives in either Boulder or Denver, chances are you’ve heard of the Epic Local Pass. It’s a pass that gives you unlimited local access to a number of the major ski resorts (Keystone, Vail, Arapahoe Basin, etc.) located a few hours west of Denver/Boulder.
 
-![](https://cdn-images-1.medium.com/max/1024/1*P4QxyeLZrE9RDT2tvGbXCQ.png)
+![](/assets/blog/mr-roadboto-introducing-the-problem/image-01.png)
 
 *Getting to Keystone Resort from Boulder!*
 
@@ -19,7 +19,7 @@ Fortunately, Colorado’s Department of Transportation (CDOT) maintains an updat
 
 **Speed:** The page size for their single page Angular 1 app is over 868 KB! While this might be ok for a desktop application, consider how long this takes for a cell phone on a poor 3G/Edge connection in the mountains while it is snowing. Using Chrome’s throttling feature, it took **over 16 seconds** to load the page, and this assumes a *normal* 3G connection.
 
-![](https://cdn-images-1.medium.com/max/1024/1*zv-8aY4rfO1VE6F72yTlWQ.png)
+![](/assets/blog/mr-roadboto-introducing-the-problem/image-02.png)
 
 *An absolute behemoth, thanks Angular!*
 

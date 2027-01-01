@@ -15,7 +15,7 @@ This was a year long [project](<https://github.com/antsankov/bro_experiments>) I
 
 Object Oriented Python, Bro IDS, [Broccoli](<https://www.bro.org/sphinx/broccoli-api/index.html>) API, FUSE, Git
 
-![](https://cdn-images-1.medium.com/max/1024/1*5Cs45UPZI0x0iT6Ytc-F_w.png)
+![](/assets/blog/ids-sdn-controller/image-01.png)
 
 *Working with Broccoli in my trusty Lubuntu VM*
 

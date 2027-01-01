@@ -14,8 +14,6 @@ A static webpage is a blob of HTML,CSS, and JS that doesn’t change whenever a 
 Install/Source Code: [https://github.com/antsankov/go-live](<https://github.com/antsankov/go-live>)
 Website: [https://antsankov.gitbook.io/go-live/](<https://antsankov.gitbook.io/go-live/>)
 
-![](https://cdn-images-1.medium.com/max/1024/1*kN4vf1mrigmDYG1i1N34rA.gif)
-
 Here are some examples of static webpages:
 
 - A simple index.html that has paths to JS and CSS is a static webpage.
@@ -28,9 +26,9 @@ However, there are cases where you want this simplicity, but would like to run i
 
 **Step 1**: Create a basic $5/month Ubuntu droplet on Digital Ocean. You can actually run on any hosting provider (AWS, Azure, etc.) but I like Digital Ocean because it’s fast, cheap, and you don’t need a lot of performance for go-live to run. The entire program is around 4MB big!
 
-![](https://cdn-images-1.medium.com/max/1024/1*bFgr_p26BjFxp9lXMESZjQ.png)
+![](/assets/blog/go-live-digitalocean/image-02.png)
 
-![](https://cdn-images-1.medium.com/max/1024/1*O7ByXGU8YX_bhAAObhhQJw.png)
+![](/assets/blog/go-live-digitalocean/image-03.png)
 
 **Step 2:** Once your droplet is created (should take 30 seconds) login to it via SSH. You can do this by using the command:
 
@@ -38,7 +36,7 @@ ssh root@<IP ADDRESS OF DROPLET>
 
 If you are able to connect, you should see a welcome message like below.
 
-![](https://cdn-images-1.medium.com/max/1024/1*tLDJNuyF9VbYzYxXeyYWOw.png)
+![](/assets/blog/go-live-digitalocean/image-04.png)
 
 **Step 3:** Once you are on the Droplet, it’s time to start installing the server. The first step is to turn on tmux so your session doesn’t end when you log out. So first type in
 
@@ -52,7 +50,7 @@ snap install go-live
 
 Once you run the command, you should see output like this. Now the server is ready to go.
 
-![](https://cdn-images-1.medium.com/max/1024/1*JNnTek6A_5EVUTh7tZE-XQ.png)
+![](/assets/blog/go-live-digitalocean/image-05.png)
 
 Congratulations the server is ready!
 
@@ -62,11 +60,11 @@ go-live
 
 Let’s test it out. When go-live doesn’t see any HTML files in a directory its serving, it starts in file server mode.
 
-![](https://cdn-images-1.medium.com/max/1024/1*6o6M_yD824G9lyUWe8MIfA.png)
+![](/assets/blog/go-live-digitalocean/image-06.png)
 
 Once it’s being run you can go to the Net address and see the files from any computer, it’s being served! go-live uses the simplest defaults possible to get your up and running quickly.
 
-![](https://cdn-images-1.medium.com/max/1024/1*bmZ2oQjLFmXAW6Kou7hLHw.png)
+![](/assets/blog/go-live-digitalocean/image-07.png)
 
 *It’s working! (I created test.txt and test2.txt for the demo, they’re not there by default)*
 
@@ -78,7 +76,7 @@ Congratulations, upload and compile your HTML to the server and then run go-live
 
 Once you have the DNS connected, create an A record, from your DNS name (Sample.com) to the IP address of your Digital Ocean instance.
 
-![](https://cdn-images-1.medium.com/max/1024/1*dHp252EH6y629rP6VBGx1w.png)
+![](/assets/blog/go-live-digitalocean/image-08.png)
 
 Now go to your server, and run
 
