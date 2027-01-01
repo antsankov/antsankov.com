@@ -1,8 +1,8 @@
 ---
-title: "Alex Tsankov — Finance, Tax & Legal Infrastructure Engineer"
+title: "Alex Tsankov — Scientific Computing, AI Infrastructure & SRE"
 description: {{ site.Data.profile.about | jsonify }}
 canonical_url: https://antsankov.com/
-last_updated: "2026-06-28"
+last_updated: "2027-01-01"
 ---
 
 {{ partial "profile-markdown.html" . }}

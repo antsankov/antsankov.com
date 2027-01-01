@@ -5,11 +5,12 @@
   "portrait": "/assets/profile.png",
   "email": "tsankov.jobs ꓮТ gmail DՕТ com",
   "professionalFocus": [
-    "Financial infrastructure and financial technology",
-    "Tax infrastructure and software systems",
-    "Legal infrastructure and software systems",
-    "Site reliability engineering and production operations",
-    "Cybersecurity, international affairs, and finance"
+    "Scientific computing and infrastructure for life sciences",
+    "Computer infrastructure, GPU platforms, and distributed systems",
+    "High-performance LLM inference and production AI systems",
+    "Financial infrastructure, financial technology, and tax and legal software systems",
+    "Site reliability engineering, observability, and production operations",
+    "Cloud platforms, Kubernetes, infrastructure automation, and security"
   ],
   "skills": [
     {
