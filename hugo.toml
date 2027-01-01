@@ -65,8 +65,14 @@ baseName = "index"
 isPlainText = true
 notAlternative = false
 
+[outputFormats.Corpus]
+mediaType = "text/plain"
+baseName = "llms-full"
+isPlainText = true
+notAlternative = true
+
 [outputs]
-home = ["HTML", "RSS", "Markdown"]
+home = ["HTML", "RSS", "Markdown", "Corpus"]
 section = ["HTML", "RSS", "Markdown"]
 page = ["HTML", "Markdown"]
 taxonomy = ["HTML", "RSS"]

@@ -1,10 +1,9 @@
-      <div class="sixteen columns">
-        <h1 style="margin-top: 40px" class="remove-bottom">antsankov.com</h1>
-        <h4>
-          <a href="/">/home</a> 
-          {{ if ne .Layout "classic" }}<a href="/visuals/"{{ if eq .Layout "visuals" }} aria-current="page"{{ end }}>/visuals</a>{{ end }}
-          <a href="/blog/">/blog</a>
-          <a href="{{ if eq .Layout "visuals" }}/{{ end }}#contact">/contact</a>
-        </h4>
-        <hr>
-      </div>
+      <header class="sixteen columns profile-masthead">
+        <h1 class="masthead-title"><a href="/">antsankov.com</a></h1>
+        <nav aria-label="Site" class="profile-nav">
+          <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>/home</a>
+          <a href="/visuals/"{{ if eq .Layout "visuals" }} aria-current="page"{{ end }}>/visuals</a>
+          <a href="/blog/"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>/blog</a>
+          <a href="/#contact">/contact</a>
+        </nav>
+      </header>

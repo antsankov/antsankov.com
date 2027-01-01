@@ -1,0 +1,1 @@
+{{- .RawContent | replaceRE "(?is)<img[^>]*src=\"([^\"]+)\"[^>]*alt=\"([^\"]*)\"[^>]*>" "![$2]($1)" | replaceRE "(?i)</?div[^>]*>" "" | strings.TrimSpace -}}

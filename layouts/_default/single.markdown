@@ -1,14 +1,12 @@
 ---
 title: {{ .Title | jsonify }}
 description: {{ (or .Description .Summary site.Params.description | plainify | htmlUnescape | strings.TrimSpace) | jsonify }}
-canonical_url: {{ .Permalink }}
+canonical_url: {{ (.OutputFormats.Get "HTML").Permalink }}
 author: Alex Tsankov
-last_updated: {{ .Lastmod.Format "2006-01-02" }}
+{{ with .Lastmod }}last_updated: {{ .Format "2006-01-02" }}{{ end }}
 ---
 
-# {{ .Title }}
-
-{{ .RawContent }}
+{{ partial "article-reader-markdown.html" . | htmlUnescape }}
 
 ## About the author
 

@@ -1,8 +1,8 @@
 ---
 title: {{ .Title | jsonify }}
 description: {{ (or .Description site.Params.description | plainify | htmlUnescape | strings.TrimSpace) | jsonify }}
-canonical_url: {{ .Permalink }}
-last_updated: {{ .Lastmod.Format "2006-01-02" }}
+canonical_url: {{ (.OutputFormats.Get "HTML").Permalink }}
+{{ with .Lastmod }}last_updated: {{ .Format "2006-01-02" }}{{ end }}
 ---
 
 # {{ .Title }}
@@ -12,7 +12,7 @@ last_updated: {{ .Lastmod.Format "2006-01-02" }}
 ## Pages
 
 {{ range .RegularPages.ByDate.Reverse -}}
-- [{{ .Title }}]({{ .Permalink }}) — {{ or .Description (.Summary | plainify) }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}) — {{ or .Description (.Summary | plainify) }}
 {{ end }}
 
 ## Sitemap

@@ -1,0 +1,52 @@
+{{- $profile := site.Data.profile -}}
+# {{ $profile.name }}
+
+{{ $profile.about }}
+
+## Professional focus
+
+{{ range $profile.professionalFocus -}}
+- {{ . }}
+{{ end }}
+## Skills
+
+{{ range $profile.skills -}}
+- **{{ .category }}:** {{ delimit .items ", " }}
+{{ end }}
+## Experience
+
+{{ range $profile.experience -}}
+- **[{{ .organization }}]({{ .url }}) ({{ .dates }}):** {{ .role }}
+{{ end }}
+## Lecturing
+
+{{ range $profile.lecturing -}}
+- **{{ .title }}** — {{ .venue }} ({{ .year }})
+{{ end }}
+## Education
+
+{{ range $profile.education -}}
+- **{{ .school }} ({{ .dates }}):** {{ .degree }}
+{{ end }}
+## Selected work
+
+{{ range $profile.projects -}}
+- [{{ .name }}]({{ .url }}): {{ .description }}
+{{ end -}}
+- [Blog]({{ "blog/" | absURL }})
+
+## Identity and contact
+
+- Website: [{{ site.Title }}]({{ site.BaseURL }})
+{{ range $profile.profiles -}}
+- {{ .label }}: [{{ .handle }}]({{ .url }})
+{{ end }}
+For professional inquiries, contact {{ $profile.name }} through LinkedIn or the email address on the [contact page]({{ "#contact" | absURL }}).
+
+## Hobbies
+
+{{ delimit $profile.hobbies ", " }}
+
+## Sitemap
+
+See the [sitemap]({{ "sitemap.md" | absURL }}) for all pages.

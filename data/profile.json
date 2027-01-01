@@ -1,0 +1,177 @@
+{
+  "name": "Alex Tsankov",
+  "handle": "antsankov",
+  "about": "Senior site reliability engineer (SRE) and software architect specializing in compute infrastructure and platforms for scientific, financial, and legal systems.",
+  "portrait": "/assets/profile.png",
+  "email": "tsankov.jobs ꓮТ gmail DՕТ com",
+  "professionalFocus": [
+    "Financial infrastructure and financial technology",
+    "Tax infrastructure and software systems",
+    "Legal infrastructure and software systems",
+    "Site reliability engineering and production operations",
+    "Cybersecurity, international affairs, and finance"
+  ],
+  "skills": [
+    {
+      "category": "Programming",
+      "items": [
+        "Python",
+        "Go",
+        "JavaScript/TypeScript",
+        "Java"
+      ]
+    },
+    {
+      "category": "AI Engineering",
+      "items": [
+        "High performance Inference",
+        "RAG",
+        "agents",
+        "MCP architecture",
+        "embeddings",
+        "rerankers",
+        "OCR",
+        "Evals",
+        "LoRA/PEFT",
+        "PyTorch/JAX",
+        "ONNX",
+        "LangSmith",
+        "SageMaker"
+      ]
+    },
+    {
+      "category": "Backend & Data",
+      "items": [
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Spark",
+        "Redis",
+        "Databricks"
+      ]
+    },
+    {
+      "category": "Cloud & Platform",
+      "items": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Helm",
+        "OpenStack",
+        "NVIDIA DGX",
+        "Ansible"
+      ]
+    },
+    {
+      "category": "Observability & Security",
+      "items": [
+        "Grafana",
+        "Prometheus",
+        "Istio",
+        "IAM",
+        "RBAC",
+        "auditability"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "organization": "Bloomberg LP",
+      "url": "https://www.bloomberg.com/professional/solution/bloomberg-terminal/",
+      "dates": "2020 – Present",
+      "role": "Senior Site Reliability Engineer"
+    },
+    {
+      "organization": "Chainalysis",
+      "url": "https://chainalysis.com",
+      "dates": "2019 – 2020",
+      "role": "Software Engineer"
+    },
+    {
+      "organization": "Paxos",
+      "url": "https://paxos.com",
+      "dates": "2017 – 2018",
+      "role": "DevOps Engineer"
+    },
+    {
+      "organization": "Workiva",
+      "url": "https://workiva.com",
+      "dates": "2015 – 2017",
+      "role": "Cloud Infrastructure Engineer, Intern"
+    },
+    {
+      "organization": "Google",
+      "url": "https://google.com",
+      "dates": "2015 – 2016",
+      "role": "DevOps Intern"
+    },
+    {
+      "organization": "Eric Keller’s “Next Generation Networks” Lab",
+      "url": "https://eric-keller.github.io/publications.html",
+      "dates": "2014 – 2016",
+      "role": "Student Researcher"
+    }
+  ],
+  "lecturing": [
+    {
+      "title": "AI/LLM Workshop for Future Policy Makers",
+      "venue": "Columbia University SIPA",
+      "year": 2025
+    }
+  ],
+  "education": [
+    {
+      "school": "Columbia University",
+      "dates": "2021 – 2024",
+      "degree": "Master of Public Administration (MPA). Focus: Macroeconomics and Industrial Policy"
+    },
+    {
+      "school": "University of Colorado, Boulder",
+      "dates": "2012 – 2016",
+      "degree": "Bachelor of Arts (BA) in Computer Science and Philosophy (Double Major - Dean's List)"
+    }
+  ],
+  "profiles": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/antsankov/",
+      "handle": "antsankov"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/antsankov",
+      "handle": "antsankov"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0009-0007-4337-1054",
+      "handle": "0009-0007-4337-1054"
+    },
+    {
+      "label": "Stack Exchange",
+      "url": "https://stackexchange.com/users/2132005/alex-tsankov?tab=accounts",
+      "handle": "alex-tsankov"
+    }
+  ],
+  "projects": [
+    {
+      "name": "go-live",
+      "url": "https://github.com/antsankov/go-live",
+      "description": "An ultra-lightweight Go server that serves a file directory or website over HTTP. Benchmarked faster than the Rust-based miniserve."
+    },
+    {
+      "name": "CUFCQ.com",
+      "url": "https://github.com/cufcq/cufcq",
+      "description": "(Defunct) Summarized and visualized CU Boulder professor evaluation statistics."
+    }
+  ],
+  "hobbies": [
+    "History",
+    "Regenerative Agriculture",
+    "Live Music",
+    "Museums"
+  ]
+}

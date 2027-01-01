@@ -1,8 +1,13 @@
+{{- $profile := site.Data.profile -}}
+{{- $profileURLs := slice -}}
+{{- range $profile.profiles -}}
+  {{- $profileURLs = $profileURLs | append .url -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Alex Tsankov{{ if .IsHome }} — Professional profile{{ else }} — Classic site{{ end }}</title>
     <meta name="keywords" content="antsankov,Alex Tsankov,Alexander Tsankov,ETC,Ethereum Classic,Resume,open source,developer,personal,github">
-    <meta name="description" content="Alex Tsankov is a senior site reliability and software engineer specializing in infrastructure and platforms for scientific, financial, and legal systems, with experience in cloud, cybersecurity, and applied AI.">
+    <meta name="description" content="{{ $profile.about }}">
     <meta name="author" content="Alex Tsankov">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <link rel="canonical" href="{{ .Permalink }}">
@@ -11,7 +16,7 @@
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:site_name" content="antsankov.com">
     <meta property="og:title" content="Alex Tsankov — Scientific, Financial &amp; Legal Infrastructure Engineer">
-    <meta property="og:description" content="Senior site reliability and software engineer specializing in reliable infrastructure and platforms for scientific, financial, and legal systems.">
+    <meta property="og:description" content="{{ $profile.about }}">
     <meta property="og:image" content="https://antsankov.com/assets/share-traces.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -28,7 +33,7 @@
           "@id": "https://antsankov.com/#profile",
           "url": "https://antsankov.com/",
           "name": "Alex Tsankov — Finance, Tax & Legal Infrastructure Engineer",
-          "description": "Alex Tsankov is a senior site reliability and software engineer specializing in infrastructure and platforms for scientific, financial, and legal systems, with experience in cloud, cybersecurity, and applied AI.",
+          "description": {{ $profile.about | jsonify | safeJS }},
           "dateModified": "2026-06-28",
           "mainEntity": { "@id": "https://antsankov.com/#alex-tsankov" },
           "breadcrumb": {
@@ -50,13 +55,7 @@
           "affiliation": { "@type": "CollegeOrUniversity", "name": "Columbia University" },
           "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Colorado Boulder" },
           "knowsAbout": ["Financial infrastructure", "Tax infrastructure", "Legal infrastructure", "Financial technology", "Site reliability engineering", "Software engineering", "Cloud infrastructure", "Distributed systems", "Cybersecurity", "Kubernetes", "Linux", "Amazon Web Services", "Google Cloud Platform", "Python", "Go", "Applied artificial intelligence", "Large language models"],
-          "sameAs": [
-            "https://orcid.org/0009-0007-4337-1054",
-            "https://github.com/antsankov",
-            "https://www.linkedin.com/in/antsankov/",
-            "https://antsankov.medium.com/",
-            "https://stackexchange.com/users/2132005/alex-tsankov?tab=accounts"
-          ]
+          "sameAs": {{ $profileURLs | jsonify | safeJS }}
         }
       ]
     }
@@ -75,123 +74,91 @@
       gtag('config', 'UA-57895312-1');
     </script>
     <!-- END GA -->
-    <script>
-      // Theme toggle function
-      function toggleTheme() {
-        const body = document.body;
-        const isDark = body.classList.contains('dark');
-        body.classList.remove('dark', 'light', 'auto');
-        body.classList.add(isDark ? 'light' : 'dark');
-        updateThemeButton();
-      }
-      
-      function updateThemeButton() {
-        const button = document.getElementById('theme-toggle');
-        if (button) {
-          button.textContent = document.body.classList.contains('dark') ? '☀︎' : '☾︎';
-          button.title = document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode';
-        }
-      }
-      
-      // Initialize button text on load
-      window.addEventListener('DOMContentLoaded', updateThemeButton);
-    </script>
     {{ if .IsHome }}
     <link rel="stylesheet" href="/assets/trace-profile.css">
     <script>
-      if (['ny','mi','ldn','boulder','sd','resume','academia','visualizations','contact','about'].includes(location.hash.slice(1))) {
+      if (['ny','mi','ldn','boulder','sd','resume','academia','visualizations','about'].includes(location.hash.slice(1))) {
         location.replace('/lichtenstein/' + location.hash);
       }
     </script>
     {{ end }}
   </head>
   <body class="dark">
-    <a href="#" id="theme-toggle" class="theme-toggle" onclick="toggleTheme(); return false;">☀︎</a>
+    {{ partial "profile-theme-toggle.html" . }}
     <a class="github-fork-ribbon left-bottom fixed" href="https://github.com/antsankov/antsankov.com" target="_blank" data-ribbon="Fork this page!" title="Fork this page!">Fork this Page!</a>
     {{ if .IsHome }}<div class="trace-print" aria-hidden="true"></div>{{ end }}
     <div class="container">
       {{ partial "profile-masthead.html" . }}
       <div class="one-third column">
-        <h3>About</h3>
-        <p>Senior site reliability engineer (SRE) and software architect specializing in compute infrastructure and platforms for scientific, financial, and legal systems.</p>
+        <h2>About</h2>
+        <p>{{ $profile.about }}</p>
         <table>
           <tbody><tr>
-            <th>Name</th>
-            <td>Alex Tsankov</td>
+            <th scope="row">Name</th>
+            <td>{{ $profile.name }}</td>
           </tr>
-          <th>Picture</th>
-          <td>
-           <img src="/assets/profile.png" width="120" height="120" alt="Portrait of Alex Tsankov">
-          </td>
           <tr>
-            <th>Skills</th>
-            <td><strong>Programming:</strong> Python, Go, JavaScript/TypeScript, Java<br>
-              <strong>AI Engineering:</strong> High performance Inference, RAG, agents, MCP architecture, embeddings, rerankers, OCR, Evals, LoRA/PEFT, PyTorch/JAX, ONNX, LangSmith, SageMaker<br>
-              <strong>Backend &amp; Data:</strong> FastAPI, PostgreSQL, pgvector, Spark, Redis, Databricks<br>
-              <strong>Cloud &amp; Platform:</strong> AWS, Azure, GCP, Kubernetes, Docker, Terraform, Helm, OpenStack, NVIDIA DGX, Ansible<br>
-              <strong>Observability &amp; Security:</strong> Grafana, Prometheus, Istio, IAM, RBAC, auditability</td>
+          <th scope="row">Picture</th>
+          <td>
+           <img src="{{ $profile.portrait }}" width="120" height="120" alt="Portrait of Alex Tsankov">
+          </td>
+          </tr>
+          <tr>
+            <th scope="row">Skills</th>
+            <td>{{ range $index, $skill := $profile.skills }}{{ if $index }}<br>{{ end }}
+              <strong>{{ $skill.category }}:</strong> {{ delimit $skill.items ", " }}
+            {{ end }}</td>
             </tr>
         </tbody></table>
       </div>
       <div class="one-third column">
-        <h3>Résumé</h3>
-        <p>Work Experience:</p>
+        <h2>Résumé</h2>
+        <h3>Work Experience</h3>
         <ul class="square">
-          <li><strong><a href="https://www.bloomberg.com/professional/solution/bloomberg-terminal/" target="_blank">Bloomberg LP</a> (2020 - Current)</strong>: Senior Site Reliability Engineer</li>
-          <li><strong><a href="https://chainalysis.com" target="_blank">Chainalysis</a> (2019 - 2020)</strong>: Software Engineer</li>
-          <li><strong><a href="https://paxos.com" target="_blank">Paxos</a> (2017 - 2018)</strong>: DevOps Engineer</li>
-          <li><strong><a href="https://workiva.com" target="_blank">Workiva</a> (2015 - 2017)</strong>: Cloud Infrastructure Engineer, Intern</li>
-          <li><strong><a href="https://google.com" target="_blank">Google</a> (2015 - 2016)</strong>: DevOps Intern</li>
-          <li><strong><a href="https://eric-keller.github.io/publications.html" target="_blank">Eric Keller's "Next Generation Networks" Lab</a> (2014-2016)</strong> Student Researcher</li>
+          {{ range $profile.experience }}
+          <li><strong><a href="{{ .url }}">{{ .organization }}</a> ({{ .dates }})</strong>: {{ .role }}</li>
+          {{ end }}
         </ul>
-        <h4>Lecturing</h4>
-        <p><strong>AI/LLM Workshop for Future Policy Makers</strong> - Columbia University SIPA (2025)</p>
-        <h4>Education</h4>
+        <h3>Lecturing</h3>
+        {{ range $profile.lecturing }}
+        <p><strong>{{ .title }}</strong> — {{ .venue }} ({{ .year }})</p>
+        {{ end }}
+        <h3>Education</h3>
         <ul class="square">
-          <li><strong>Columbia University (2021 - 2024)</strong>: Master of Public Administration (MPA). Focus: Macroeconomics and Industrial Policy</li>
-          <li><strong>University of Colorado, Boulder (2012 - 2016)</strong>: Bachelor of Arts (BA) in Computer Science and Philosophy (Double Major - Dean's List)</li>
+          {{ range $profile.education }}
+          <li><strong>{{ .school }} ({{ .dates }})</strong>: {{ .degree }}</li>
+          {{ end }}
         </ul>
       </div>
       <div class="one-third column">
-        <h3>Contact</h3>
+        <section class="contact-card" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
         <table>
           <tbody>            
             <tr>
-            <th>Email</th>
+            <th scope="row">Email</th>
             <td>
-              <span id="obf">tsankov.jobs ꓮТ gmail DՕТ com</span>
+              <span id="obf">{{ $profile.email }}</span>
             </td>
           </tr>
-          <tr>
-            <th>GitHub</th>
-            <td><a href="https://github.com/antsankov" target="_blank">antsankov</a></td>
-          </tr>
-          <tr>
-            <th>LinkedIn</th>
-            <td><a href="https://www.linkedin.com/in/antsankov/" target="_blank">antsankov</a></td>
-          </tr>
-          <tr>
-            <th>ORCID</th>
-            <td><a href="https://orcid.org/0009-0007-4337-1054" target="_blank" rel="me noopener noreferrer">0009-0007-4337-1054</a></td>
-          </tr>
-          <tr>
-            <th>S.Overflow</th>
-            <td><a href="https://stackexchange.com/users/2132005/alex-tsankov?tab=accounts" target="_blank">alex-tsankov</a></td>
-          </tr>
+          {{ range $profile.profiles }}
+          <tr><th scope="row">{{ .label }}</th><td><a href="{{ .url }}" rel="me">{{ .handle }}</a></td></tr>
+          {{ end }}
         </tbody></table>
-        <h4>Open Source Projects</h4>
+        </section>
+        <h3>Open Source Projects</h3>
         <ul class="square">
-          <li><strong><a href="https://github.com/antsankov/go-live" target="_blank">go-live</a></strong>: An ultra-lightweight Go server that serves a file directory or website over HTTP. Benchmarked faster than the Rust-based miniserve .</li>
-          <li><strong><a href="https://github.com/cufcq/cufcq" target="_blank">CUFCQ.com</a></strong>: (Defunct) Summarized and visualized CU Boulder professor evaluation statistics.</li>
+          {{ range $profile.projects }}
+          <li><strong><a href="{{ .url }}">{{ .name }}</a></strong>: {{ .description }}</li>
+          {{ end }}
         </ul>
-        <h4>Hobbies</h4>
-        <tr>
-          <td>History, Regenerative Agriculture, Live Music, Museums</td>
-        </tr>
+        <h3>Hobbies</h3>
+        <p>{{ delimit $profile.hobbies ", " }}</p>
       </div>
       <div class="sixteen columns">
         <hr>
         <a href="https://github.com/antsankov/antsankov.com">Site Source Code</a> · Self-hosted CSS. Readable without JavaScript.
       </div>
     </div>
+    {{ if .IsHome }}{{ partial "agent-mode.html" (partial "profile-markdown.html" .) }}{{ end }}
 </body></html>

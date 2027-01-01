@@ -52,7 +52,6 @@ git push
 
 - **/** - Your existing homepage (preserved as-is)
 - **/blog/** - Hugo-powered blog with Typo theme
-- **/blog/welcome/** - Example first post
 
 ## Customization
 

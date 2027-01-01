@@ -1,0 +1,21 @@
+{{ partial "profile-markdown.html" . | safeHTML }}
+
+---
+
+# Visuals
+
+{{ with site.GetPage "/visuals" }}{{ .RawContent }}{{ end }}
+
+---
+
+# Technical writing
+
+{{ range where site.RegularPages.ByDate "Section" "blog" }}
+## {{ .Title }}
+
+Source: {{ .Permalink }}
+
+{{ partial "article-markdown.html" . | safeHTML }}
+
+---
+{{ end }}

@@ -1,0 +1,13 @@
+<div class="agent-switch" role="group" aria-label="Reading mode" data-human-switch hidden>
+  <button type="button" aria-pressed="true">Human</button>
+  <button type="button" aria-pressed="false" data-open-agent>Agent</button>
+</div>
+<dialog class="agent-view" aria-label="Agent mode">
+  <button type="button" class="agent-copy" aria-live="polite">Copy Markdown</button>
+  <pre tabindex="0" autofocus>{{ . }}</pre>
+  <div class="agent-switch" role="group" aria-label="Reading mode">
+    <button type="button" aria-pressed="false" data-close-agent>Human</button>
+    <button type="button" aria-pressed="true">Agent</button>
+  </div>
+</dialog>
+<script defer src="/assets/agent-mode.js"></script>

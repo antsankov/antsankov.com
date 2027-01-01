@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article>
+  <header>
+    <p><a href="/blog/">← Blog</a></p>
+    <h2>{{ .Title }}</h2>
+    <p class="blog-byline">
+      {{ with .Params.author }}{{ . }} · {{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    </p>
+  </header>
+  <div class="blog-copy">{{ .Content }}</div>
+</article>
+{{ end }}

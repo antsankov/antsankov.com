@@ -1,0 +1,87 @@
+{{- $profile := site.Data.profile -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Alex Tsankov’s illustrated apartments, professional experience, education, and visualizations.">
+<link rel="canonical" href="https://antsankov.com/">
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown profile">
+<link rel="alternate" type="text/markdown" href="/visuals/index.md" title="Visuals in Markdown">
+<title>{{ $profile.name }}</title>
+<script src="/lichtenstein/theme.js"></script>
+<link rel="stylesheet" href="/lichtenstein/rooms.css">
+<script defer src="/lichtenstein/rooms.js"></script>
+</head>
+<body>
+<header>
+  <div><a id="name" href="/">{{ $profile.name }}</a>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#resume">Résumé</a><a href="#academia">Academia</a>
+    <a href="#visualizations">Visuals</a>
+    <a href="/blog/">Blog</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<div class="frieze"></div>
+<main id="page"></main>
+<footer>
+  <span id="caption"></span>
+  <button id="hints" aria-pressed="false">Show links +</button>
+  <button id="rotation" type="button">Pause rotation</button>
+  <button id="dark-mode" type="button" role="switch" aria-checked="false">Dark mode</button>
+  <a id="classic" href="/visuals/">Exit Lichtenstein mode</a>
+</footer>
+<noscript>Enable JavaScript to explore the apartments or visit <a href="/classic/">the classic site</a>.</noscript>
+<template id="resume-content">
+  <h2>Work experience</h2>
+  <ul class="entries">
+    {{ range $profile.experience }}
+    <li><small>{{ .dates }}</small><a href="{{ .url }}">{{ .organization }}</a><span>{{ .role }}</span></li>
+    {{ end }}
+  </ul>
+  <details>
+    <summary>Profile and skills</summary>
+    <p>{{ $profile.about }}</p>
+    <dl class="skills">
+      {{ range $profile.skills }}
+      <dt>{{ .category }}</dt><dd>{{ delimit .items ", " }}</dd>
+      {{ end }}
+    </dl>
+  </details>
+</template>
+<template id="academia-content">
+  <h4>Lecturing</h4>
+  {{ range $profile.lecturing }}
+  <p><strong>{{ .title }}</strong><br>{{ .venue }} ({{ .year }})</p>
+  {{ end }}
+  <h4>Education</h4>
+  <ul class="entries">
+    {{ range $profile.education }}
+    <li><small>{{ .dates }}</small><strong>{{ .school }}</strong><span>{{ .degree }}</span></li>
+    {{ end }}
+  </ul>
+  <h2>Research</h2>
+  {{ range where $profile.experience "role" "Student Researcher" }}
+  <p><a href="{{ .url }}">{{ .organization }}</a><br>{{ .role }} ({{ .dates }})</p>
+  {{ end }}
+  {{ range where $profile.profiles "label" "ORCID" }}
+  <a class="text-link" href="{{ .url }}" rel="me">ORCID {{ .handle }}</a>
+  {{ end }}
+</template>
+<template id="visualizations-content">
+  <ul class="entries">
+    <li><a href="/traces/">Traces</a><span>Three rectangles. One moving triangle. Press and draw to leave a trace.</span></li>
+  </ul>
+</template>
+<template id="contact-content">
+  <h2>Email</h2>
+  <span class="email">tsankov.jobs ꓮТ gmail DՕТ com</span>
+  <ul class="profiles">
+    {{ range $profile.profiles }}
+    <li><a href="{{ .url }}" rel="me"><strong>{{ .label }}</strong><span>{{ .handle }}</span></a></li>
+    {{ end }}
+  </ul>
+</template>
+</body>
+</html>

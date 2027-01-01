@@ -6,6 +6,7 @@ Personal website and blog for Alex Tsankov, powered by Hugo and the Typo theme.
 
 - **Homepage**: Profile with a still Traces background and a Lichtenstein mode at `/lichtenstein/`
 - **Classic site**: Original profile layout at `/classic/`, sharing `layouts/partials/profile.html` with the homepage
+- **Profile copy**: Edit `data/profile.json` to update the homepage, classic site, Lichtenstein mode, and Markdown profile together.
 - **Blog**: Hugo-powered blog using the Typo theme at `/blog/`
 - **Theme**: Uses the [Typo](https://github.com/tomfran/typo) Hugo theme
 

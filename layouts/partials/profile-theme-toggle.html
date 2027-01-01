@@ -1,0 +1,23 @@
+<button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">☀︎</button>
+<script>
+      // Theme toggle function
+      function toggleTheme() {
+        const body = document.body;
+        const isDark = body.classList.contains('dark');
+        body.classList.remove('dark', 'light', 'auto');
+        body.classList.add(isDark ? 'light' : 'dark');
+        updateThemeButton();
+      }
+      
+      function updateThemeButton() {
+        const button = document.getElementById('theme-toggle');
+        if (button) {
+          button.textContent = document.body.classList.contains('dark') ? '☀︎' : '☾︎';
+          button.title = document.body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', button.title);
+        }
+      }
+      
+      // Initialize button text on load
+      window.addEventListener('DOMContentLoaded', updateThemeButton);
+    </script>

@@ -1,9 +1,22 @@
+html:has(.trace-print) {
+  --trace-art: url('/assets/trace-print.svg');
+  background: #1a1a1a;
+  color-scheme: dark;
+}
+html:has(body.light .trace-print) {
+  background: #fdf6e3;
+  color-scheme: light;
+}
+body:has(.trace-print) {
+  background: transparent;
+}
+
 .trace-print {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: url('/assets/trace-print.svg') right -12vw top -8vh / min(66vw, 950px) auto no-repeat,
-              url('/assets/trace-print.svg') left -24vw bottom -28vh / 54vw auto no-repeat;
+  background: var(--trace-art) right -12vw top -8vh / min(66vw, 950px) auto no-repeat,
+              var(--trace-art) left -24vw bottom -28vh / 54vw auto no-repeat;
   opacity: .42;
   mask-image: linear-gradient(90deg, #000, #0003 28%, #0003 65%, #000);
 }
@@ -12,7 +25,121 @@ body.light .trace-print { opacity: .32; }
   /* Bottom-left print uses a copy whose lines continue past the original
      edge and fade out (same scale and placement as the original). */
   .trace-print {
-    background: url('/assets/trace-print.svg') right -48vw top -4vh / 95vw auto no-repeat,
+    background: var(--trace-art) right -48vw top -4vh / 95vw auto no-repeat,
                 url('/assets/trace-print-reach.svg') left -68vw bottom -10vh / 242vw auto no-repeat;
   }
 }
+
+@media (min-width: 768px) {
+  .contact-card {
+    position: relative;
+    padding: 8px 4px 5px;
+    margin-bottom: 24px;
+  }
+  .contact-card:has(#contact:target)::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    padding: 3px;
+    border: 1px solid #6882fe80;
+    border-radius: 8px;
+    background: var(--trace-art) 0 0 / 128px auto repeat, #6882fe25;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: contact-highlight-expiry .5s linear 2.5s forwards;
+  }
+  @keyframes contact-highlight-expiry { to { opacity: 0; } }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .contact-card:has(#contact:target)::after {
+    animation: contact-trace 3s linear, contact-highlight-expiry .5s linear 2.5s forwards;
+  }
+  @keyframes contact-trace {
+    to { background-position-x: 76.8px; }
+  }
+}
+
+body:has([data-human-switch]:not([hidden])) > .container {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+body:has(.agent-view[open]) { overflow: hidden; }
+.agent-switch {
+  position: fixed;
+  z-index: 10;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px;
+  border: 1px solid #777;
+  border-radius: 999px;
+  background: #191a1c;
+  display: inline-flex;
+}
+.agent-switch[hidden] { display: none; }
+.agent-switch button, .agent-copy {
+  margin: 0;
+  font: 11px/1 monospace;
+  letter-spacing: .08em;
+  color: #e5dfd5;
+  background: transparent;
+  border: 1px solid transparent;
+  text-shadow: none;
+  cursor: pointer;
+}
+.agent-switch button {
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 .8rem;
+  text-transform: uppercase;
+}
+.agent-switch button::before {
+  content: "";
+  display: inline-block;
+  width: .65em;
+  height: .65em;
+  margin-right: .5em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.agent-switch button[aria-pressed="true"] {
+  color: #8fb5ff;
+  background: #25314a;
+  border-color: currentColor;
+}
+.agent-switch button[aria-pressed="true"]::before { background: currentColor; }
+.agent-view {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  padding: 5rem clamp(1rem, 5vw, 3.5rem);
+  background: #101112;
+  color: #d9d1c3;
+  overflow: auto;
+}
+.agent-view pre {
+  max-width: 60rem;
+  margin: 0 auto;
+  border-left: 5px solid #6882fe;
+  padding-left: clamp(.8rem, 3vw, 1.75rem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: clamp(.875rem, 2.2vw, 1rem)/1.8 monospace;
+  color: inherit;
+}
+.agent-copy {
+  position: fixed;
+  right: 1rem;
+  top: 1rem;
+  border-color: #777;
+  border-radius: 8px;
+  background: #151617;
+  padding: .8rem;
+}
+.agent-copy:hover, .agent-switch button:hover { color: #fff; background: #25314a; }

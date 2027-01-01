@@ -1,5 +1,6 @@
 ---
 title: "From Wagon to a Jet Plane: Vibe Coding Musings from an Experienced Developer"
+index_title: "From Wagon to Jet Plane"
 date: 2025-11-28
 lastmod: 2026-06-28
 description: "Practical lessons from Alex Tsankov on architecture, review, context management, and maintainability when developing software with AI coding agents."

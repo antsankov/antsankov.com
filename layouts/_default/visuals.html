@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visuals — Alex Tsankov</title>
+{{ partial "hooks/head_end.html" . }}
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/skeleton.css">
 <link rel="stylesheet" href="/assets/dark.css">
@@ -16,6 +17,7 @@ img { display: block; width: 100%; aspect-ratio: 2/1; object-fit: cover; margin-
 </style>
 </head>
 <body class="dark">
+{{ partial "profile-theme-toggle.html" . }}
 <div class="trace-print" aria-hidden="true"></div>
 <div class="container">
 {{ partial "profile-masthead.html" . }}

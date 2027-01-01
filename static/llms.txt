@@ -10,9 +10,14 @@
 
 - [Blog index](https://antsankov.com/blog/index.md): Technical writing by Alex Tsankov.
 - [Vibe coding musings](https://antsankov.com/blog/vibe-coding/index.md): Lessons about architecture, review, context management, and maintainability when developing with AI coding agents.
-- [Welcome](https://antsankov.com/blog/welcome/index.md): Introduction to the site and publishing stack.
+
+## Visuals
+
+- [Visuals (Markdown)](https://antsankov.com/visuals/index.md): Descriptions and links for Traces and Lichtenstein mode.
 
 ## Discovery
+
+- [Full text corpus](https://antsankov.com/llms-full.txt): Profile, visuals, and blog articles in one file.
 
 - [Markdown sitemap](https://antsankov.com/sitemap.md)
 - [XML sitemap](https://antsankov.com/sitemap.xml)

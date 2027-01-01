@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} — Alex Tsankov</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="Blog RSS">{{ end }}
+  {{ partial "hooks/head_end.html" . }}
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/skeleton.css">
+  <link rel="stylesheet" href="/assets/dark.css">
+  <link rel="stylesheet" href="/assets/trace-profile.css">
+  <link rel="stylesheet" href="/assets/profile-blog.css">
+</head>
+<body class="dark blog-page">
+  {{ partial "profile-theme-toggle.html" . }}
+  <div class="trace-print" aria-hidden="true"></div>
+  <div class="container">
+    {{ partial "profile-masthead.html" . }}
+    <main class="sixteen columns profile-blog">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ if .IsPage }}
+    {{ partial "agent-mode.html" (partial "article-reader-markdown.html" .) }}
+  {{ end }}
+</body>
+</html>
