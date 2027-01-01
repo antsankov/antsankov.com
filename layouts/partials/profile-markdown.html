@@ -31,7 +31,12 @@
 ## Selected work
 
 {{ range $profile.selectedWork -}}
-- **{{ .name }} — {{ .organization }}:** {{ .description }}
+### {{ .name }}
+
+{{ with .organization }}**{{ . }}**
+
+{{ end -}}
+{{ .description }}
 {{ end }}
 ### Open source
 
@@ -40,11 +45,6 @@
 {{ end -}}
 - [Blog]({{ "blog/" | absURL }})
 
-### Technical articles
-
-{{ range where site.RegularPages.ByDate.Reverse "Section" "blog" -}}
-- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }})
-{{ end }}
 ## Professional inquiries
 
 ### Specializations

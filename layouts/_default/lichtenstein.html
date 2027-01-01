@@ -76,7 +76,7 @@
 </template>
 <template id="contact-content">
   <h2>Email</h2>
-  <span class="email">tsankov.jobs ꓮТ gmail DՕТ com</span>
+  <a class="email" href="mailto:{{ $profile.contactEmail }}">{{ $profile.contactEmail }}</a>
   <ul class="profiles">
     {{ range $profile.profiles }}
     <li><a href="{{ .url }}" rel="me"><strong>{{ .label }}</strong><span>{{ .handle }}</span></a></li>

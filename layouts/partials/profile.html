@@ -102,7 +102,7 @@
             <tr>
             <th scope="row">Email</th>
             <td>
-              <a href="mailto:{{ $profile.contactEmail }}">{{ $profile.email }}</a>
+              <a href="mailto:{{ $profile.contactEmail }}">{{ $profile.contactEmail }}</a>
             </td>
           </tr>
           {{ range $profile.profiles }}
@@ -128,16 +128,8 @@
           <summary>Selected AI infrastructure work</summary>
           {{ range $profile.selectedWork }}
           <h4 id="project-{{ .name | anchorize }}">{{ .name }}</h4>
-          <p>{{ .description }} <small>— {{ .organization }}</small></p>
+          <p>{{ .description }}{{ with .organization }} <small>— {{ . }}</small>{{ end }}</p>
           {{ end }}
-        </details>
-        <details class="profile-details">
-          <summary>Technical articles</summary>
-          <ul class="square">
-            {{ range where site.RegularPages.ByDate.Reverse "Section" "blog" }}
-            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-            {{ end }}
-          </ul>
         </details>
         <h3>Hobbies</h3>
         <p>{{ delimit $profile.hobbies ", " }}</p>

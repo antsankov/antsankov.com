@@ -45,7 +45,9 @@
 {{- end -}}
 {{- range $profile.selectedWork -}}
   {{- $workID := printf "#project-%s" (.name | anchorize) | absURL -}}
-  {{- $graph = $graph | append (dict "@type" "CreativeWork" "@id" $workID "name" .name "description" .description "creditText" .organization "contributor" $personRef) -}}
+  {{- $work := dict "@type" "CreativeWork" "@id" $workID "name" .name "description" .description "contributor" $personRef -}}
+  {{- with .organization -}}{{- $work = merge $work (dict "creditText" .) -}}{{- end -}}
+  {{- $graph = $graph | append $work -}}
   {{- $workRefs = $workRefs | append (dict "@id" $workID) -}}
 {{- end -}}
 {{- $articles := slice -}}

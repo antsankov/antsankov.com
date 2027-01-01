@@ -4,7 +4,7 @@
   "handle": "antsankov",
   "about": "AI infrastructure, MLOps, and distributed systems engineer specializing in compute infrastructure, high-performance LLM inference, and site reliability engineering for scientific, financial, and legal systems.",
   "portrait": "/assets/profile.png",
-  "email": "tsankov.jobs ꓮТ gmail DՕТ com",
+  "email": "tsankov.jobs@gmail.com",
   "professionalFocus": [
     "Scientific computing and infrastructure for life sciences",
     "Computer infrastructure, GPU platforms, and distributed systems",
@@ -187,6 +187,10 @@
     "contactGuidance": "Contact me by email or LinkedIn to discuss project scope, engagement type, location, and availability."
   },
   "selectedWork": [
+    {
+      "name": "Pharmaceutical AI workflows and MCP integrations",
+      "description": "Built AI agents for reviewing promotional claims and scientific evidence, and evaluated their responses for quality and reliability. Added sensitive-data controls and deployed a client-facing MCP system with audit trails for medical, legal, and regulatory workflows."
+    },
     {
       "name": "Enterprise LLM gateway",
       "organization": "Bloomberg LP",
