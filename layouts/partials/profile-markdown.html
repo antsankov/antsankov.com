@@ -18,15 +18,17 @@
 {{ range $profile.experience -}}
 - **[{{ .organization }}]({{ .url }}) ({{ .dates }}):** {{ .role }}
 {{ end }}
-## Lecturing
+## Teaching
 
 {{ range $profile.lecturing -}}
-- **{{ .title }}** — {{ .venue }} ({{ .year }})
+{{ .title }}, {{ .venue }} ({{ .year }})
+
 {{ end }}
 ## Education
 
 {{ range $profile.education -}}
-- **{{ .school }} ({{ .dates }}):** {{ .degree }}
+**{{ .school }} ({{ .dates }})**: {{ .degree }}
+
 {{ end }}
 ## Selected work
 

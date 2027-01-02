@@ -34,30 +34,54 @@ body.light .trace-print::before { opacity: .32; }
 }
 
 .contact-card {
+  --contact-duration: 3.75s;
   position: relative;
+  isolation: isolate;
   padding: 8px 4px 5px;
   margin-bottom: 24px;
 }
+#contact { scroll-margin-top: 2rem; }
+.contact-card:has(#contact:target)::before,
 .contact-card:has(#contact:target)::after {
   content: "";
   position: absolute;
   inset: -8px;
+  border-radius: 8px;
+  pointer-events: none;
+  animation: contact-fade var(--contact-duration) linear forwards;
+}
+.contact-card:has(#contact:target)::before {
+  z-index: -1;
+  background: var(--trace-art) 0% 25% / 135% auto no-repeat,
+              var(--trace-art) 100% 80% / 115% auto no-repeat;
+  mask-image: linear-gradient(110deg, #0006, #0002 45%, #0005);
+}
+.contact-card:has(#contact:target)::after {
   padding: 3px;
   border: 1px solid #6882fe80;
-  border-radius: 8px;
   background: var(--trace-art) 0 0 / 128px auto repeat, #6882fe25;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  pointer-events: none;
-  animation: contact-highlight-expiry .5s linear 2.5s forwards;
 }
-@keyframes contact-highlight-expiry { to { opacity: 0; } }
+@keyframes contact-fade {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .contact-card:has(#contact:target)::before {
+    animation: contact-interior var(--contact-duration) ease-out forwards;
+  }
   .contact-card:has(#contact:target)::after {
-    animation: contact-trace 3s linear, contact-highlight-expiry .5s linear 2.5s forwards;
+    animation: contact-trace var(--contact-duration) linear forwards,
+               contact-fade var(--contact-duration) linear forwards;
+  }
+  @keyframes contact-interior {
+    0% { opacity: 0; }
+    12%, 76% { opacity: 1; }
+    100% { background-position: 100% 75%, 0% 20%; opacity: 0; }
   }
   @keyframes contact-trace {
-    to { background-position-x: 76.8px; }
+    to { background-position-x: 96px; }
   }
 }
 

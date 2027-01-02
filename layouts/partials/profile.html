@@ -83,16 +83,14 @@
           <li><strong><a href="{{ .url }}">{{ .organization }}</a> ({{ .dates }})</strong>: {{ .role }}</li>
           {{ end }}
         </ul>
-        <h3>Lecturing</h3>
+        <h3>Teaching</h3>
         {{ range $profile.lecturing }}
-        <p><strong>{{ .title }}</strong> — {{ .venue }} ({{ .year }})</p>
+        <p>{{ .title }}, {{ .venue }} ({{ .year }})</p>
         {{ end }}
         <h3>Education</h3>
-        <ul class="square">
-          {{ range $profile.education }}
-          <li><strong>{{ .school }} ({{ .dates }})</strong>: {{ .degree }}</li>
-          {{ end }}
-        </ul>
+        {{ range $profile.education }}
+        <p><strong>{{ .school }} ({{ .dates }})</strong>: {{ .degree }}</p>
+        {{ end }}
       </div>
       <div class="one-third column">
         <section class="contact-card" aria-labelledby="contact">
@@ -139,5 +137,20 @@
         <a href="https://github.com/antsankov/antsankov.com">Site Source Code</a> · Self-hosted CSS. Readable without JavaScript.
       </div>
     </div>
-    {{ if .IsHome }}{{ partial "agent-mode.html" (partial "profile-markdown.html" .) }}{{ end }}
+    {{ if .IsHome }}
+    <script>
+      // Reusing the same fragment doesn't retrigger CSS :target.
+      document.querySelector('.profile-nav a[href="/#contact"]').addEventListener('click', event => {
+        if (location.hash !== '#contact' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const card = document.querySelector('.contact-card');
+        for (const animation of card.getAnimations({ subtree: true })) {
+          if (animation.animationName?.startsWith('contact-')) {
+            animation.currentTime = 0;
+            animation.play();
+          }
+        }
+      });
+    </script>
+    {{ partial "agent-mode.html" (partial "profile-markdown.html" .) }}
+    {{ end }}
 </body></html>

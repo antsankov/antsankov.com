@@ -32,7 +32,9 @@ However, there are cases where you want this simplicity, but would like to run i
 
 **Step 2:** Once your droplet is created (should take 30 seconds) login to it via SSH. You can do this by using the command:
 
-ssh root@<IP ADDRESS OF DROPLET>
+```bash
+ssh root@<IP ADDRESS OF DROPLET>
+```
 
 If you are able to connect, you should see a welcome message like below.
 
@@ -40,11 +42,13 @@ If you are able to connect, you should see a welcome message like below.
 
 **Step 3:** Once you are on the Droplet, it’s time to start installing the server. The first step is to turn on tmux so your session doesn’t end when you log out. So first type in
 
+```bash
 tmux
-
-Now you should be in the Tmux session, if you close your terminal, you can get back again by using tmux attach -t 0 . Once you have tmux going, install the server run the following command:
-
 ```
+
+Now you should be in the Tmux session, if you close your terminal, you can get back again by using `tmux attach -t 0`. Once you have tmux going, install the server run the following command:
+
+```bash
 snap install go-live
 ```
 
@@ -56,7 +60,9 @@ Congratulations the server is ready!
 
 **Step 4:** At this stage you can run the command in any directory and it’ll start serving it publicly on port 9000. Just run this command:
 
+```bash
 go-live
+```
 
 Let’s test it out. When go-live doesn’t see any HTML files in a directory its serving, it starts in file server mode.
 
@@ -80,6 +86,8 @@ Once you have the DNS connected, create an A record, from your DNS name (Sample.
 
 Now go to your server, and run
 
+```bash
 go-live --server
+```
 
 Which runs go-live on Port 80! You’re now ready for users to go to sample.com and hit your webpage.

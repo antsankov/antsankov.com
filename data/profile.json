@@ -167,11 +167,10 @@
     {
       "name": "CUFCQ.com",
       "url": "https://github.com/cufcq/cufcq",
-      "description": "(Defunct) Summarized and visualized CU Boulder professor evaluation statistics."
+      "description": "2013 - 2017 (Defunct) Summarized and visualized CU Boulder professor evaluation statistics. Over 4000+ weekly active users at peak."
     }
   ],
   "hobbies": [
-    "History",
     "Regenerative Agriculture",
     "Live Music",
     "Museums"
@@ -189,7 +188,13 @@
   "selectedWork": [
     {
       "name": "Pharmaceutical AI workflows and MCP integrations",
-      "description": "Built AI agents for reviewing promotional claims and scientific evidence, and evaluated their responses for quality and reliability. Added sensitive-data controls and deployed a client-facing MCP system with audit trails for medical, legal, and regulatory workflows."
+      "organization": "Tycho Pharma",
+      "description": "Built AI agents to review pharmaceutical promotional claims and scientific evidence for medical, legal, and regulatory teams. Benchmarked Gemini models across thinking levels for response quality and reliability, then selected the best model and thinking level for the task, cutting cost per call by 80%. Implemented controls for sensitive data and deployed a client-facing MCP system with audit trails."
+    },
+    {
+      "name": "Production AI and GPU infrastructure",
+      "organization": "Bloomberg LP",
+      "description": "Operating AI infrastructure across Kubernetes, bare metal, OpenStack, AWS, and Azure using Helm, Terraform, and Ansible."
     },
     {
       "name": "Enterprise LLM gateway",
@@ -200,11 +205,6 @@
       "name": "Retrieval and RAG platform",
       "organization": "Bloomberg LP",
       "description": "PostgreSQL and pgvector retrieval over proprietary legal and tax datasets, with hybrid search and row-level access controls."
-    },
-    {
-      "name": "Production AI and GPU infrastructure",
-      "organization": "Bloomberg LP",
-      "description": "Operating AI infrastructure across Kubernetes, bare metal, OpenStack, AWS, and Azure using Helm, Terraform, and Ansible."
     }
   ]
 }

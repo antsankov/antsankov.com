@@ -43,8 +43,8 @@ Cost of running new t2.micro instance: **$0**
 
 This wasn’t documented anywhere and to add to the frustration the AWS console would allow me to change the cluster machine type, but just wouldn’t show the T2.micro anywhere in the list. It took me running commands directly from the AWS CLI, to discover that in fact, I could not change my Node type to micro:
 
-```
-aws elasticache list-allowed-node-type-modifications — cache-cluster-id roadbotomicro
+```bash
+aws elasticache list-allowed-node-type-modifications --cache-cluster-id roadbotomicro
 ```
 
 The solution was simply standing up an entirely new Elasticache instance with **one node** on a t2.micro instance**.**

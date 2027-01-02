@@ -51,9 +51,9 @@
   </details>
 </template>
 <template id="academia-content">
-  <h4>Lecturing</h4>
+  <h4>Teaching</h4>
   {{ range $profile.lecturing }}
-  <p><strong>{{ .title }}</strong><br>{{ .venue }} ({{ .year }})</p>
+  <p>{{ .title }}, {{ .venue }} ({{ .year }})</p>
   {{ end }}
   <h4>Education</h4>
   <ul class="entries">
