@@ -13,21 +13,56 @@ main{display:grid;grid-template-columns:1fr min(64vw,72svh) 1fr;align-items:cent
 aside{align-self:start;padding-top:7svh}small{font:12px monospace;letter-spacing:.06em;color:#555861}
 small{color:#2741c9}h1{font:italic clamp(40px,5vw,86px)/1 Georgia,serif;letter-spacing:-.055em;margin:12px 0}p{line-height:1.5;color:#616167;margin:0}
 canvas{width:100%;height:100%;min-height:0;touch-action:none;cursor:crosshair;display:block}
+.layout-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.layout-controls select,.layout-controls button{font:inherit;font-size:13px;color:inherit;background:#fff;border:1px solid #d9d8d3;border-radius:4px;min-height:36px;padding:6px 8px}
+.layout-controls :focus-visible{outline:2px solid #2546df;outline-offset:2px}
+@media(max-width:800px){.layout-controls{grid-column:1/-1;margin:8px 0 0}}
 @media(max-width:800px){main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:16px 0 0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 16px}small{grid-column:1/-1}h1{margin:6px 0}header{padding:13px 0}p{font-size:14px}header a{font-size:15px}header button{font-size:13px}}
 </style>
 <header><a href="https://antsankov.com/"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 26L12 2H30L19 26Z M7 26L18 2M13 26L24 2"/></svg>antsankov.com</a><button id="save"><svg viewBox="0 0 24 24"><path d="M12 2V17M6 11L12 17L18 11M3 17V22H21V17"/></svg>Source code</button></header>
-<main><aside><small><a href="/visuals/">← Visuals</a></small><h1>Traces</h1><p>Based on Camille Utterback's <i>Linescape</i></p><p style="margin-top:12px;font-size:13px;color:#2442ca">Tap for a line or draw your own. Release to set it in motion.</p></aside>
+<main><aside><small><a href="/visuals/">← Visuals</a></small><h1>Traces</h1><p>Based on Camille Utterback's <i>Linescape</i></p><p style="margin-top:12px;font-size:13px;color:#2442ca">Tap for a line or draw your own. Release to set it in motion.</p>
+<div class="layout-controls">
+  <label for="layout">Rectangle layout</label>
+  <select id="layout">
+    <option value="random">Random</option>
+    <option value="original">Original</option>
+    <option value="nested">Nested</option>
+    <option value="crossed">Crossed</option>
+  </select>
+  <button type="button" id="randomize">Randomize</button>
+</div></aside>
 <canvas aria-label="Blue lines joining three moving points. Press and draw to leave a trace along your path."></canvas></main>
 <script>
 // A self-contained Canvas study for static/traces/index.html.
 const source='<!doctype html>\n'+document.documentElement.outerHTML;
 const $=s=>document.querySelector(s), canvas=$('main canvas'), ctx=canvas.getContext('2d');
-const tracks=[
- // x, y, width, height, lap seconds, time at upper left
- [0,0,280,350,8.4,1.53],
- [116,10,263,103,6,3.8],
- [362,43,26,320,7,1.94]
-];
+const fieldWidth=388, fieldHeight=363;
+// x, y, width, height, lap seconds, time at upper left
+const layouts={
+ original:[[0,0,280,350,8.4,1.53],[116,10,263,103,6,3.8],[362,43,26,320,7,1.94]],
+ nested:[[16,16,356,331,8.4,1.53],[65,61,258,241,6,3.8],[119,111,150,141,7,1.94]],
+ crossed:[[32,16,117,331,8.4,1.53],[16,119,356,125,6,3.8],[239,16,117,331,7,1.94]]
+};
+function randomTracks(){
+ const between=(min,max)=>min+Math.random()*(max-min);
+ return [[130,310,130,310],[145,340,35,125],[30,125,145,330]].map(([minW,maxW,minH,maxH],i)=>{
+  const w=between(minW,maxW), h=between(minH,maxH);
+  const period=layouts.original[i][4];
+  return [between(0,fieldWidth-w),between(0,fieldHeight-h),w,h,period,between(0,period)];
+ });
+}
+let tracks=randomTracks();
+const layoutSelect=$('#layout');
+layoutSelect.value='random';
+layoutSelect.onchange=()=>{
+ tracks=layoutSelect.value==='random'
+  ? randomTracks()
+  : layouts[layoutSelect.value].map(([x,y,w,h,period,epoch])=>[x,y,w,h,period,t+epoch]);
+};
+$('#randomize').onclick=()=>{
+ layoutSelect.value='random';
+ tracks=randomTracks();
+};
 function point([x,y,w,h,period,epoch],t){
  let d=((t-epoch)/period%1+1)%1*2*(w+h);
  if(d<w)return [x+d,y];
@@ -42,7 +77,7 @@ function resize(){
  const r=Math.min(devicePixelRatio*1.5,3);
  canvas.width=canvas.clientWidth*r;canvas.height=canvas.clientHeight*r;
  scale=Math.min(canvas.width/430,canvas.height/414);
- ox=(canvas.width-388*scale)/2;oy=(canvas.height-363*scale)/2;
+ ox=(canvas.width-fieldWidth*scale)/2;oy=(canvas.height-fieldHeight*scale)/2;
  draw();
 }
 const trailSteps=76, samplesPerSecond=30;
@@ -91,6 +126,7 @@ canvas.onpointerup = event => {
  const width=canvas.clientWidth, height=canvas.clientHeight;
  active.isClick=active.points.every(([px,py])=>Math.hypot((px-x)*width,(py-y)*height)<6);
  active.phase=t;
+ active.track=tracks[0];
  if (active.isClick) {
   const length=Math.min(width,height)*(.06+Math.random()*.35);
   const angle=Math.random()*Math.PI/2;
@@ -121,7 +157,8 @@ function drawStroke(stroke, now) {
  const released=stroke.phase!==undefined;
  const elapsed=released ? t-stroke.phase : 0;
  const copies=Math.min(trailSteps,Math.floor(elapsed*samplesPerSecond));
- const [startX,startY]=point(tracks[0],stroke.phase ?? t);
+ const track=stroke.track ?? tracks[0];
+ const [startX,startY]=point(track,stroke.phase ?? t);
  const [anchorX,anchorY]=stroke.points[0];
  // Bounce the anchor within the canvas, translating the entire gesture together.
  function offset(anchor,delta,limit){
@@ -133,7 +170,7 @@ function drawStroke(stroke, now) {
  ctx.lineWidth=.7;
  ctx.lineJoin='round';
  for(let i=copies;i>=0;i--){
-  const [x,y]=point(tracks[0],t-i/samplesPerSecond);
+  const [x,y]=point(track,t-i/samplesPerSecond);
   const dx=offset(anchorX,(x-startX)*scale*width/canvas.width,width);
   const dy=offset(anchorY,(y-startY)*scale*height/canvas.height,height);
   ctx.setTransform(canvas.width/width,0,0,canvas.height/height,dx*canvas.width/width,dy*canvas.height/height);
